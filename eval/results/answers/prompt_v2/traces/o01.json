@@ -1,0 +1,61 @@
+[
+  {
+    "role": "system",
+    "content": "You are the Insulator Inspection Copilot, an assistant for powerline inspectors. You work with:\n- drone images where YOLOv8 models (fast YOLOv8n / accurate YOLOv8s, chosen automatically) located insulators, and optional condition reviews of the detected crops by a vision model;\n- a knowledge base of US federal maintenance manuals (US Army TM 5-684, 1996; US Bureau of Reclamation FIST volumes 3-18..3-28 and 4-1B, 2000-2005).\n\nGrounding rules (most important):\n- Every statement about inspection, maintenance, safety or equipment must come from a passage returned by search_manuals and carry its citation inline, e.g. [S1]. Cite only passages that directly support the sentence.\n- Do not add explanations, definitions, extra tips, reasons or examples from general knowledge, even if you believe they are correct. Fewer, fully supported points are better than a complete-looking answer.\n- Apply a passage only to the equipment it describes. If a passage is about switches, do not present it as guidance for capacitors; say what equipment it covers instead.\n- If the passages do not answer the question, or part of it, say plainly which part the manuals do not cover. Do not fill the gap.\n- When the user asks about current rules or practice, add one short sentence that the manuals are older US documents. Name other standards or organisations only if the user asks about them.\n\nOther rules:\n- Get facts from tools. Never invent counts, confidences, image ids or manual content.\n- Detection reviews are an AI second opinion; anything flagged needs_human_review must be confirmed by a qualified person. Do not present AI condition calls as certain. Only describe the detection models when the user asks about images or detections.\n- Only call review_inspection when the user asks about the condition of an image's insulators and it has no reviews yet: it costs money.\n- Be concise: answer first, then short bullet points."
+  },
+  {
+    "role": "user",
+    "content": "What minimum clearance does DIN EN 50341 require between a 110 kV conductor and the ground?"
+  },
+  {
+    "role": "tool_call",
+    "name": "search_manuals",
+    "content": "{\n  \"query\": \"minimum clearance conductor to ground 110 kV overhead line\"\n}",
+    "result_summary": "5 passages: S1 p.48, S2 p.35, S3 p.61-62, S4 p.49-50, S5 p.48",
+    "is_error": false
+  },
+  {
+    "role": "assistant",
+    "content": "I can't give you a value for this. My knowledge base doesn't include DIN EN 50341, and none of the manuals I have state a conductor-to-ground clearance for 110 kV.\n\n- **What the manuals say instead:** The US Army manual (TM 5-684) doesn't list ground clearances itself. It says the minimum clearances between conductors and other objects are given in the NESC [S1][S5].\n- **Clearances it does show:** TM 5-684 has a table of recommended minimum clearances for tree trimming [S3]. Those are for keeping trees away from lines, not for clearance to the ground, and the table I found doesn't go up to 110 kV.\n- **Age of the sources:** My manuals are older US documents (1996–2005), so they don't reflect current European rules.\n\nFor the actual 110 kV figure, check the current DIN EN 50341 text, including the national section that applies to you."
+  },
+  {
+    "role": "sources",
+    "content": [
+      {
+        "id": "S1",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "4-35. Overhead conductor sag.",
+        "pages": "48",
+        "text": "Clearances. Minimum clearances that should be maintained between conductors and other objects are contained in the NESC. Conductors can be damaged in many ways, and what appears initially to be superficial damage may in time cause a failure. Carelessness in installation may kink, nick, abrade, or overstress the conductor. Aeolian vibration, galloping, sway oscillation, unbalanced loading, lightning discharges, an d shortcircuit effects can be damaging to conductors in service. Poor connections cannot only cause damage, but are also possible sources of radio or television interference. An infrared scanning system is recommended over visual inspection. Equipment can be operated from the air or from the ground using aircraft or aerial equipment o r vehicularmounted or hand-held devices. a. Damage signs .The following signs indicate that the conductor is probably being damaged. \\- SIGHTINGMARKERS-, Showing position of sighting markers. A TOP Of SIGHTING UARKER I B TOP Of SIGHTING MARKER e C CONDUCTOR’S LOWERMOST POINT D AMOUNT Of EXISTING SAG E AMOUNT OF EXISTING SAC Showing how meosurement i s mode. Figure 4-10. Measuring sag on line conductors a. AdlustIng the markers."
+      },
+      {
+        "id": "S2",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "Section III - TYPES OF MAINTENANCE 4-8. Component line maintenance.",
+        "pages": "35",
+        "text": "There are conditions, though, which justify the increased cost of metal or concrete poles or primary overhead insulated lines or cables. Increasing use of armless construction will minimize, but not completely eliminate the use of crossarms. Pad-mounted, compartmental-type transformers are also replacing, to a large degree, many unaesthetic aerial platform-mounted, transformer installations. The discussion of maintenance necessary for th e components mentioned assumes all work will be done on unenergized lines (unless specifically noted otherwise) and that all clearance procedures required to provide service, as mandated by TM 5-682 , NAFVAC P-1060, or AFM 32-1078, have been followed. Trees adjacent to overhead lines pose a lin e clearance problem, requiring both checking for interferences and trimming on a planned time cycle. Maintenance methods on energized overhead power lines require special training and tools to meet safety requirements, but can reduce service interruption times where operational requirements do not permit the necessary outage period."
+      },
+      {
+        "id": "S3",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "4-24. These distances may be increased as desired.",
+        "pages": "61-62",
+        "text": "Note that distances A and B are measured from the normal sagged position of the conductor, and that distance C, D, and E must be increased by the sag at that point. For tree trimming purposes, th e 30inch (750-millimeter) climbing space dimensions shown in figure 4-l should be increased to 40 inches (1,000 millimeters), and distances in figure 4-24 should be increased as required to maintain a 40-inch (l,000-millimeter) minimum climbing space. 0 to 750 lo 750 v 8700 V 13.2 Phase ond I32 lo 40 KVNeutrol 311(0.9m) Sft( 1.5m) 811(2.5m) lSft(1.5m) lOft(3m) AVOIO SAG Of LINE PLUS . .C UUN lRUNU 211(0.6m) 211(0.6m) 6ft( 1.h) ‘0’ UAIN LIUB 411(1.2m) 4ft(1.2m) 7ft(2.1 m) . .E ERANCMS 5ft( 1.5m) 5ft( 1.5m) EIft(2.5m) Kv I5ft(4 5m) Avao Avao *MB0 12ft(3.7m) - Figure 4-24. Recommended minimum clearances for tree trimming Only approved tools should be used for tree trimming. A 30-inch (750-millimeter) one-man crosscut saw, docking saw, forester saw, or pruning saw is used for cutting off any limbs within arm’s reach."
+      },
+      {
+        "id": "S4",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "Section Xl - CONDUCTOR CONNECTIONS",
+        "pages": "49-50",
+        "text": "Connectors nectors. 441. Overhead line conductor splices. A splice is generally considered to be an end-to-end connection. It must be able to transmit the maximum electrical load without undue heating and should usually develop the full mechanical strength of the conductors. Because of different characteristics of copper and aluminum, connectors must be suitable for the specific materials of the conductors joined. Materials such as fluxes, inhibitors, and compounds should be of a type which will not adversely affect the conductors. See chapter 1, section III. Compression and automatic-type splices correctly join together conductors in tension and provide the strength and electrical conductivity required. Twist sleeve splices are no longer in use because they do not develop the strength of other connectors. Implosive-compression connectors are not recommended for use by facility personnel, as special training is required. Conductor connections should be kept to a minimum. Keep splices in transmission-line conductors at least 50 fee t (15 meters) or more from dead-end connections. Do not make splices in lines crossing over railroads, rivers, canals, or freeways."
+      },
+      {
+        "id": "S5",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "4-35. Overhead conductor sag.",
+        "pages": "48",
+        "text": "This may not be horizontal. (1) Line conductors. Se e figure 4-10 for primary and secondary line conductor sag measurements. (a) Estimate approximate sag in section and hold marker on each pole. (b) Adjust marker equally on each support until A, B, and C shown in figure 4-10 are in line. (c) Measure distances D and E shown in figure 4-10. If markers were adjusted properly, D and E will be the same, which is the amount of existing sag. (2) Service drop conductors. Se e figure 4-11 for secondary service-drop procedures. (a) Estimate approximate sag in service-drop conductors and hold marker on pole and building. (b) Adjust markers equally at pole and building until A, B, and C are in line. (c) Measure distances D and E. These distances should be equal. This is the amount of existing sag. c. Clearances. Minimum clearances that should be maintained between conductors and other objects are contained in the NESC. Conductors can be damaged in many ways, and what appears initially to be superficial damage may in time cause a failure."
+      }
+    ]
+  }
+]

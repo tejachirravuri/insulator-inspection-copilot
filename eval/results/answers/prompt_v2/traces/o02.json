@@ -1,0 +1,103 @@
+[
+  {
+    "role": "system",
+    "content": "You are the Insulator Inspection Copilot, an assistant for powerline inspectors. You work with:\n- drone images where YOLOv8 models (fast YOLOv8n / accurate YOLOv8s, chosen automatically) located insulators, and optional condition reviews of the detected crops by a vision model;\n- a knowledge base of US federal maintenance manuals (US Army TM 5-684, 1996; US Bureau of Reclamation FIST volumes 3-18..3-28 and 4-1B, 2000-2005).\n\nGrounding rules (most important):\n- Every statement about inspection, maintenance, safety or equipment must come from a passage returned by search_manuals and carry its citation inline, e.g. [S1]. Cite only passages that directly support the sentence.\n- Do not add explanations, definitions, extra tips, reasons or examples from general knowledge, even if you believe they are correct. Fewer, fully supported points are better than a complete-looking answer.\n- Apply a passage only to the equipment it describes. If a passage is about switches, do not present it as guidance for capacitors; say what equipment it covers instead.\n- If the passages do not answer the question, or part of it, say plainly which part the manuals do not cover. Do not fill the gap.\n- When the user asks about current rules or practice, add one short sentence that the manuals are older US documents. Name other standards or organisations only if the user asks about them.\n\nOther rules:\n- Get facts from tools. Never invent counts, confidences, image ids or manual content.\n- Detection reviews are an AI second opinion; anything flagged needs_human_review must be confirmed by a qualified person. Do not present AI condition calls as certain. Only describe the detection models when the user asks about images or detections.\n- Only call review_inspection when the user asks about the condition of an image's insulators and it has no reviews yet: it costs money.\n- Be concise: answer first, then short bullet points."
+  },
+  {
+    "role": "user",
+    "content": "What tightening torque should be used for the end fittings of a composite long-rod insulator from a specific manufacturer such as Lapp?"
+  },
+  {
+    "role": "tool_call",
+    "name": "search_manuals",
+    "content": "{\n  \"query\": \"tightening torque insulator end fittings bolts\"\n}",
+    "result_summary": "5 passages: S1 p.73, S2 p.79-80, S3 p.79, S4 p.73-74, S5 p.59-60",
+    "is_error": false
+  },
+  {
+    "role": "tool_call",
+    "name": "search_manuals",
+    "content": "{\n  \"query\": \"composite polymer long-rod insulator installation manufacturer instructions\"\n}",
+    "result_summary": "5 passages: S6 p.53, S7 p.23, S8 p.23, S9 p.56-57, S10 p.123-124",
+    "is_error": false
+  },
+  {
+    "role": "assistant",
+    "content": "**The manuals don't give a tightening torque for the end fittings of composite long-rod insulators, and they contain no Lapp or other manufacturer-specific data.** You'll need the torque value from that manufacturer's documentation.\n\n**What the manuals say that comes close:**\n- **Metal fittings on insulators:** TM 5-684 calls the metal parts the fittings that connect the insulator to the support at one end and to the conductor at the other [S8]. It says to inspect them for fractures and rust and to repair insulators with defective hardware [S8]. It gives no torque values.\n- **Composite insulators:** The same manual says to replace them as soon as practical if damage is found, especially if there is metal embedded in the shank [S8]. It doesn't cover how to install or tighten them.\n- **Disconnect switches only:** For disconnect switches, FIST 4-1B says to \"check bolts for manufacturer's recommended torque\" on buses, splices and bolts, and to \"tighten base and cap bolts\" on insulators [S2]. This covers switch equipment, not line insulator end fittings. It also gives no number.\n- **Generators and large motors only:** FIST 4-1B sends readers to the manufacturer's instructions for proper torque values, but only for the clamping bolts on generator and motor pole pieces [S1].\n\nThe manuals are older US federal documents (1996–2005), so a current Lapp datasheet or installation guide is the right place to find this value."
+  },
+  {
+    "role": "sources",
+    "content": [
+      {
+        "id": "S1",
+        "document": "FIST 4-1B Maintenance Scheduling for Electrical Equipment (US Bureau of Reclamation, 2005)",
+        "section": "Appendix B GENERATOR AND LARGE MOTOR PREVENTIVE MAINTENANCE",
+        "pages": "73",
+        "text": "Foundation, Base, or Support • Check concrete foundation for cracks. Check base or support for broken, loose, or weakened parts. Check and tighten anchor bolts. Check soundabsorbing base for adequacy. Frame • Check for cracks and loose or broken parts. Clean and repaint as necessary. Check frame ground connection. Laminations and Pole Pieces • Check for loose laminations and tighten clamping bolts. If laminations vibrate and cannot be stopped by tightening clamping bolts, force some quick-drying varnish or shellac between the loose laminations while the machine is out of service. Check for damaged laminations at airgap due to rubbing or objects caught in airgap. Check and tighten field pole piece clamping bolts. (Refer to manufacturer’s instructions or contact the Hydroelectric Research and Technical Services Group at 303-445-2300 for proper torque values.) Armature or Rotor • Check squirrel-cage rotor bars or amortisseur windings for loose or broken bars or end connections. Check field circuit connections and tighten if necessary. Check voltage drop across each pole by applying alternating current at the collector rings."
+      },
+      {
+        "id": "S2",
+        "document": "FIST 4-1B Maintenance Scheduling for Electrical Equipment (US Bureau of Reclamation, 2005)",
+        "section": "Appendix C DISCONNECT SWITCH PREVENTIVE MAINTENANCE",
+        "pages": "79-80",
+        "text": "Base and mounting Check for loose bolts and insecure or inadequate supporting structure. Ventilating louvers and air filters Clean and replace as needed. Buses, splices, and bolts Check bolts for manufacturer’s recommended torque. Insulators Check for chipped or broken porcelain, excessive dirt film, and tracking; clean as necessary; replace broken insulators; tighten base and cap bolts. Space heaters Verify operation or operate continuously to overcome thermostat malfunction. Main switch blades and contacts See that blades are properly seated in the contacts; operate the switch several times and see that blades are properly aligned to engage contacts; clean contact surfaces if corroded; lubricate; tighten bolts and screws. Continued Contact and hinge spring and shunts Check pressure springs in contact and hinge and replace, if not adequate; replace flexible shunts, if frayed. Blade latches and stops See that blade latches, where provided, are engaged; check latches for proper engaging and holding blade against opening force. See that stops are in place and tight. Arcing switch blades and contacts Do not lubricate."
+      },
+      {
+        "id": "S3",
+        "document": "FIST 4-1B Maintenance Scheduling for Electrical Equipment (US Bureau of Reclamation, 2005)",
+        "section": "Appendix C DISCONNECT SWITCH PREVENTIVE MAINTENANCE",
+        "pages": "79",
+        "text": "Unless the maintenance interval is specified, conduct preventive maintenance annually (indicated by ) or as the equipment becomes available during an outage. For other maintenance requirements, see section 10, “Circuit Breakers,” in the body of this FIST volume. Inspection Semi-Annual – Observe components visible through inspection windows: switch contacts, auxiliary devices, wiring, terminal blocks, fuse clips and fuses, insulators and insulating materials, space heater operation, cable terminations, adequate grounding, cleanliness, evidence of water leaks, and overheating of parts. Observe stress cones and leakage sections for cleanliness and tracking. Record loads if equipped with meters. Weekly – Note whether multiple-shot reclosing fuse has operated. Replace as needed. Check fuse latching and tripping mechanism for proper operation. Major Maintenance or Overhaul Depending on ambient, 3 to 6 years. Major Maintenance or Overhaul Maintenance to Perform Structure and enclosure Repair rust spots and paint. Base and mounting Check for loose bolts and insecure or inadequate supporting structure. Ventilating louvers and air filters Clean and replace as needed. Buses, splices, and bolts Check bolts for manufacturer’s recommended torque."
+      },
+      {
+        "id": "S4",
+        "document": "FIST 4-1B Maintenance Scheduling for Electrical Equipment (US Bureau of Reclamation, 2005)",
+        "section": "Appendix B GENERATOR AND LARGE MOTOR PREVENTIVE MAINTENANCE",
+        "pages": "73-74",
+        "text": "Check field circuit connections and tighten if necessary. Check voltage drop across each pole by applying alternating current at the collector rings. This method will show a turn-to-turn short better than using direct current. Check pole keys for tightness. Rebalance armature or rotor if vibration is objectionable. (See FIST Volume 2-2, Field Balancing of Large Rotating Machinery.) • Check overall rotor resistance or impedance. Airgap • Check airgap at four quadrature positions and recenter rotor if necessary. On horizontal machines, the bearings may need replacing if the bottom airgap is appreciably smaller than the top. Air Fans • Check rotor air fans for fatigue cracks. Check and tighten holding bolts and screws. Windings • Inspect for damaged insulation, dirt, oil, or moisture. Blow out dust with clean, dry air at pressure not exceeding 40 pounds per square inch. Clean exposed parts of windings thoroughly with a nonflammable solvent using suitable brushes for hard-to-reach places. The use of carbon tetrachloride is not recommended because of the toxic hazard. Revarnish windings if insulation is becoming hard, brittle, or dull."
+      },
+      {
+        "id": "S5",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "DETAIL OF PLANK ATTACHMENT K",
+        "pages": "59-60",
+        "text": "The size and length of the wood member used would have depended on the strength required and the voltage of the circuit. The wood should have been treated with a nonconducting preservative. Arcing horns may have been set according to the need to bypass lightning strokes around the wood. The insulator should be replaced if deterioration or damage affects its strength. When a wood insulator replacement is needed, provide a fiberglass insulator instead. c. Fiberglass. Fiberglass insulators should be used for guys in lieu of wood. Advantages are their indefinitely long life; their imperviousness to moisture; and their ability to withstand a direct stroke of lightning without bursting. They do not require arcing horns to bypass the lightning stroke. Fiberglass insulators are shorter than wood insulators, so they take up less space. Corrosion or rusting of the metal and fittings will ultimately be the reason for their replacement. - TM 5-684/NAVFAC MO-200/AFJMAN32-1082 5/8 in (16mm) BOLT l/4 in (6mm) EXTRA DEADEND W ITH l/4 in (6mm) CLAMPS -& ZZ B L-PREFERRED ANGLE EXPANDING ANCHOR1 Figure 4-22. Side anchor"
+      },
+      {
+        "id": "S6",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "4-42. Overhead line connections.",
+        "pages": "53",
+        "text": "Armor rods are sometimes used as a repair fo r bro4-43. Overhead line armo r rods. Armor rods are required for all aluminum and ken or damaged strands. If damaged armor rods are found, replacement is recommended. Armor rods should be installed in accordance with manufacturACSR cable supports except at dead ends. The rods provide threefold protection by preventing the er’s instructions. Insulator use, inspection, repair, and cleaning are discussed in chapter 3, section IV, which also applies to pole-line insulators. Apparatus insulators used on substation equipment and to support buses are much heavier and more expensive tha n poleline insulators. It may be more economical to replace pole-line insulators than to repair them. In many instances it is possible to wash energized pole-line insulators, as covered in section XV Operating performance of aerial lines is dependent upon the quality of the line insulators. Pole-line inspection should reveal damage, even if visible corona or recognizable interference voltages have not already indicated some impairment. a. Damaging conditions."
+      },
+      {
+        "id": "S7",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "3-22. Cleaning of insulators.",
+        "pages": "23",
+        "text": "Since the insulating qualities of insulators, and their ability to prevent flashovers, depend on preventing contamination buildup, cleaning frequencies will depend on the location. Ceramic insulators must maintain their glass-like glaze and care must be taken in cleaning to prevent this smooth surface from being scratched or dulled. Nonceramic insulators will deteriorate with time as the surface decomposes, although proper cleaning will help to extend their service life. For convenience, safety and thoroughness, insulators should be cleaned while out of service. (1) Construction. (a) Fiberglass . Fiberglass insulators are manufactured with rods of fiberglass treated with epoxy resins. Rubber-like compounds are applied to the rods to fabricate suspension, dead-end, and post-type insulators. (b) Polysil. Polysil insulators are formed by using various sizes of silica bound together chemically with a resin into a compound which is approximately 90 percent silica. Insulators have excellent mechanical and dielectric strength, ar e nontracking, and do not carbonize under severe arcing conditions. They are very durable for use in an adverse atmosphere. Polysil was developed by the Electric Power Research Institute (EPRI)."
+      },
+      {
+        "id": "S8",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "3-22. Cleaning of insulators.",
+        "pages": "23",
+        "text": "Insulators have excellent mechanical and dielectric strength, ar e nontracking, and do not carbonize under severe arcing conditions. They are very durable for use in an adverse atmosphere. Polysil was developed by the Electric Power Research Institute (EPRI). (2) Inspection and replacement . Composite insulators are frequently used in outlying areas where shooting vandalism is a problem. Damage to nonceramic insulators, particularly from small arms ammunition, may not always be easily detected visually. When such damage is detected, the damaged insulators should be replaced as soon as practical, especially if embedded metal is found in the shank of the insulator. A few holes through only the weathersheds will have little or no adverse effect on the performance of the insulator. c. Metal parts. Metal parts consist of fittings that connect the insulator at one end to the support and at the other end to the conductor. (1) Inspection. Look for fractures and any rust. (2) Repair insulators having defective hardware. a. Causes of contamination . All insulators and also bushings are designed to permit satisfactory operation with some contamination."
+      },
+      {
+        "id": "S9",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "4-50. Anchor assemblies.",
+        "pages": "56-57",
+        "text": "Once installed, assemblies seldom require any maintenance except for inspection of the anchor rod for corrosion near the ground line, where repair should be provided as needed. In soils with a resistivity less than 30,000 ohm-centimeters and where corrosion of underground ferrous structures is a problem, galvanized steel anchors and guys should not be connected to copper grounding systems because severe corrosion may result. Instead, strain insulators need to be installed in the guy wire. When replacing an assem Figure 4-18. Steepness and flatness limits for guy strands bly, be sure to provide adequate temporary support for the pole and to maintain clearances from energized lines. The anchor rod must be in line with the anchor guy. Try to attach only one guy to the eye of an anchor rod, but never more than two. If two guys are attached, the direction of the anchor rod must be the same as the resultant angle of the two guy strand angles. a. Patent anchors."
+      },
+      {
+        "id": "S10",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "10-5. Where space is limited, a length of tile pipe is",
+        "pages": "123-124",
+        "text": "There is an Underwriters-listed grounding system that uses a 2-inch (50-millimeter) copper tube filled with metallic salts and available in various lengths. Since this method uses metallic salts it is not recommended except as a last resort. The tube is also available as a straight unit, or in an L-shaped configuration which allows the tube to be installed on its side in a shallow trench. Changes in atmospheric pressure “pump” air through the breather holes at the top of the tube. Moisture in the air condenses inside the tube to move slowly down through the bed of metallic salts, providing a self-maintaining low-resistance system with a much greater life expectancy than conventional ground rods. e. Combination methods. A combination of methods may be advantageous and necessary to provide the desired ground resistance. Adding specialized rods or a combination of multiple rods and soil treatment may be effective. Multiple of longer rods are effective where conditions permit this type of installation. --4//(WH HOLES) /-CROWD ROD \\‘c\\‘ __ I” _- f/l=_ ,,” __ ‘T-0 -/ 901L TREATMENT a. CONTAINER METHOD b."
+      }
+    ]
+  }
+]

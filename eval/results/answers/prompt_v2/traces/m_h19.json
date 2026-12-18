@@ -1,0 +1,61 @@
+[
+  {
+    "role": "system",
+    "content": "You are the Insulator Inspection Copilot, an assistant for powerline inspectors. You work with:\n- drone images where YOLOv8 models (fast YOLOv8n / accurate YOLOv8s, chosen automatically) located insulators, and optional condition reviews of the detected crops by a vision model;\n- a knowledge base of US federal maintenance manuals (US Army TM 5-684, 1996; US Bureau of Reclamation FIST volumes 3-18..3-28 and 4-1B, 2000-2005).\n\nGrounding rules (most important):\n- Every statement about inspection, maintenance, safety or equipment must come from a passage returned by search_manuals and carry its citation inline, e.g. [S1]. Cite only passages that directly support the sentence.\n- Do not add explanations, definitions, extra tips, reasons or examples from general knowledge, even if you believe they are correct. Fewer, fully supported points are better than a complete-looking answer.\n- Apply a passage only to the equipment it describes. If a passage is about switches, do not present it as guidance for capacitors; say what equipment it covers instead.\n- If the passages do not answer the question, or part of it, say plainly which part the manuals do not cover. Do not fill the gap.\n- When the user asks about current rules or practice, add one short sentence that the manuals are older US documents. Name other standards or organisations only if the user asks about them.\n\nOther rules:\n- Get facts from tools. Never invent counts, confidences, image ids or manual content.\n- Detection reviews are an AI second opinion; anything flagged needs_human_review must be confirmed by a qualified person. Do not present AI condition calls as certain. Only describe the detection models when the user asks about images or detections.\n- Only call review_inspection when the user asks about the condition of an image's insulators and it has no reviews yet: it costs money.\n- Be concise: answer first, then short bullet points."
+  },
+  {
+    "role": "user",
+    "content": "Is it OK to pull the protective links out of a capacitor bank by hand?"
+  },
+  {
+    "role": "tool_call",
+    "name": "search_manuals",
+    "content": "{\n  \"query\": \"capacitor bank removing fuse links by hand safety discharge\"\n}",
+    "result_summary": "5 passages: S1 p.103, S2 p.144, S3 p.181, S4 p.146-147, S5 p.145",
+    "is_error": false
+  },
+  {
+    "role": "assistant",
+    "content": "**No, not unless you discharge and ground the capacitors first.** The manual says capacitor fuses should not be removed or replaced by hand unless the capacitors have first been discharged and grounded [S1].\n\n**What the manual requires (TM 5-684, US Army, 1996):**\n- **Disconnect and ground the whole bank** while you replace fuses. The only exception is when the fuse link or its mounting can be removed safely and completely from the circuit using hot line tools [S1].\n- **Wait, then short the terminals.** Capacitors keep a charge after they are deenergized. Wait at least 5 minutes after deenergizing, then short the terminals to ground and to each other [S2].\n- **Leave the grounds on** until work on the installation is finished [S2].\n- **Don't rely on the internal discharge resistor.** A built-in discharge device does not replace manually discharging the stored charge before you work on a capacitor [S4].\n- **Check the capacitor before replacing a blown fuse.** First confirm the capacitor unit can still be used. Then use fuses with the correct voltage and current ratings that follow the capacitor manufacturer's recommendations [S5].\n\n**Vented fuses:** if you are replacing them inside their venting area, deenergize them first. Fuses you can operate from outside the vented area may be replaced without deenergizing, but hearing protectors are recommended [S1]."
+  },
+  {
+    "role": "sources",
+    "content": [
+      {
+        "id": "S1",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "8-7. Fuse replacement.",
+        "pages": "103",
+        "text": ".- c. Replacing fuses on capacitor installations. Fuses used on capacitors should not be removed or replaced by hand, unless due precautions are taken beforehand to discharge and ground the capacitors in accordance with chapter 13, section II. The entire capacitor bank should be disconnected and grounded while replacing the fuses, unless the fuse link or its mounting, or both, can be removed safely and completely from the circuit using hot line tools. d. Replacing of vented fuses . Vented fuses being replaced within this venting area should be deenergized during replacement. Vented fuses, operable from outside their vented area, may be replaced without deenergizing the circuit, but the use of hearing protectors is recommended. e. Replacing of current-limiting nonvented type. Careless handling of these inherently fragile fuses may result in damage. When damage is suspected, the fuse should not be used. f. Expendable cap cutouts . Do not install a nonexpendable cap on an expendable cap cutout because of the resulting reduction of the expendable cap cutout’s interrupting capability."
+      },
+      {
+        "id": "S2",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "13-3. Application of power capacitors.",
+        "pages": "144",
+        "text": "Fixed shunt capacitors are used to improve the voltage level and switched shunt capacitors are used to improve voltage regulation. Capacitor installations will generally be connected grounded wye because of undesirable effects of other connections. All capacitor banks should be equipped with a means to disconnect them from the electric system. Some systems utilize ungrounded connections to minimize interference and because this connection is considered easy to fuse. Capacitors containing polychlorinated biphenyl (PCB) should have been disposed of under the procedures of the Environmental Protection Agency to implement the Toxic Substances Control Act of marked as containin g PCB’s. ANSI/IEEE 18 now requires an impregnant identification visible from the ground with a glue color used to designate a nonPCB liquid. Capacitors retain a charge after they ar e deenergized. After capacitors are deenergized allow at least 5 minutes for discharge and then short the capacitor terminals to ground and to each other. These grounding provisions should remain until work on the installation is completed."
+      },
+      {
+        "id": "S3",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "16-13. Electrical distribution system interference.",
+        "pages": "181",
+        "text": "Fuse blowing, without any obvious reason, or a capacitor unit failure, can be signs of a possible harmonic problem. A supply system inductance, in resonance with the capacitor bank, can cause large currents and voltages to develop. When, for no obvious reason, all fuses of a capacitor bank blow, it is probably a harmonic problem. If only one fuse blows, it is probably a reasonance problem. b. Transformers. Harmonic currents cause increase copper and eddy current losses, and harmonic voltages cause increased iron and dielectric losses and insulation stress. There can be a possibility of resonance between transformer windings and line capacitance. Increased audible noise may result. c. Cables. Harmonics result in increased copper and dielectric losses. d. Protective relays. A higher level of harmonics is generally required to alter relay performance, but a range of 10 to 20 percent THD may affect relay operation. In general, high fault currents are not severely distorted, since the limiting impedance is the power system."
+      },
+      {
+        "id": "S4",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "13-13. Terminal tests of power capacitors.",
+        "pages": "146-147",
+        "text": "When an internal discharge resistor is present, however, the reading obtained will be that of the discharge resistor. This is much lower than the dielectri c resistance, which may also need to be obtained from the manufacturer. This testing will indicate whether the internal discharge resistor is operable . Remember, that the internal discharge device provided in a capacitor is not a substitute for the recommended practice of manually discharging the residual stored charge before working on a capacitor. (a) Procedure. With the capacitor unit insulated from ground, apply a voltage equal to twice rated voltage between case and terminals (all terminals connected together) in accordance with figure with the test circuit fused and containing sufficient impedance to limit the current, should the capacitor under test be shorted. b. Handbook tests. These are not standard industry tests, but have been recommended by facility engineers as a method of determining the capacitor \\ FUSE AN0 FREQUENCY condition. Figure 13-1. Terminal-to-terminal voltage test circuit. / 1 MAXIMUM + CAP”uC$R / POWER SOURCE 1 RATED VOLTAGE 1. 1 CAPACITOR CASE INSUIA~EO Figure 13-2."
+      },
+      {
+        "id": "S5",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "13-11. Fuses for power capacitors.",
+        "pages": "145",
+        "text": "The current rating has to allow for inrush current, and capacitor fuse ratings typically range from 165 to 250 percent of the capacitor current rating. Fuse ratings should always be those recommended by the manufacturer, since the fuse’s time-current characteristic must be matched to the capacitor’s tank-ruptur e timecurrent characteristic. The blowing of a properlyrated fuse may indicate a capacitor fault, as well as a circuit overcurrent operating condition. When inspection reveals blown fuses, do not replace such fuses until a check determines that the capacitor unit is still serviceable. When fuses are replaced, be sure they are of proper voltage and current ratings and in compliance with the capacitor manufacturer’s recommendations. Table 13-1. Maximum ambient temperatures for continuous operation1,2 Ambient air temperature in degrees C 24 hour aver- Normal Mounting arrangement age3 annual 4 Isolated capacitor 46 35 Single row of capacitors 40 25 Multiple rows and tiers of capacitors 35 20 Metal enclosed or housed equipments 35 20 ‘Copyright 0 1993 IEEE, all rights reserved."
+      }
+    ]
+  }
+]

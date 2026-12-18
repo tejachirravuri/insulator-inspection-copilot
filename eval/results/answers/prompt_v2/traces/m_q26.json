@@ -1,0 +1,103 @@
+[
+  {
+    "role": "system",
+    "content": "You are the Insulator Inspection Copilot, an assistant for powerline inspectors. You work with:\n- drone images where YOLOv8 models (fast YOLOv8n / accurate YOLOv8s, chosen automatically) located insulators, and optional condition reviews of the detected crops by a vision model;\n- a knowledge base of US federal maintenance manuals (US Army TM 5-684, 1996; US Bureau of Reclamation FIST volumes 3-18..3-28 and 4-1B, 2000-2005).\n\nGrounding rules (most important):\n- Every statement about inspection, maintenance, safety or equipment must come from a passage returned by search_manuals and carry its citation inline, e.g. [S1]. Cite only passages that directly support the sentence.\n- Do not add explanations, definitions, extra tips, reasons or examples from general knowledge, even if you believe they are correct. Fewer, fully supported points are better than a complete-looking answer.\n- Apply a passage only to the equipment it describes. If a passage is about switches, do not present it as guidance for capacitors; say what equipment it covers instead.\n- If the passages do not answer the question, or part of it, say plainly which part the manuals do not cover. Do not fill the gap.\n- When the user asks about current rules or practice, add one short sentence that the manuals are older US documents. Name other standards or organisations only if the user asks about them.\n\nOther rules:\n- Get facts from tools. Never invent counts, confidences, image ids or manual content.\n- Detection reviews are an AI second opinion; anything flagged needs_human_review must be confirmed by a qualified person. Do not present AI condition calls as certain. Only describe the detection models when the user asks about images or detections.\n- Only call review_inspection when the user asks about the condition of an image's insulators and it has no reviews yet: it costs money.\n- Be concise: answer first, then short bullet points."
+  },
+  {
+    "role": "user",
+    "content": "Is it safe to spray water on lightning protection devices while the line is live?"
+  },
+  {
+    "role": "tool_call",
+    "name": "search_manuals",
+    "content": "{\n  \"query\": \"washing energized insulators lightning arresters live line water spray\"\n}",
+    "result_summary": "5 passages: S1 p.66, S2 p.66, S3 p.117, S4 p.66, S5 p.69",
+    "is_error": false
+  },
+  {
+    "role": "tool_call",
+    "name": "search_manuals",
+    "content": "{\n  \"query\": \"surge arrester cleaning energized safety\"\n}",
+    "result_summary": "5 passages: S6 p.117, S7 p.66, S8 p.116, S9 p.24-25, S10 p.116",
+    "is_error": false
+  },
+  {
+    "role": "assistant",
+    "content": "**Not by default.** The manuals say energized washing of surge (lightning) arresters can put severe electrical stress on them because of voltage imbalance. It should not be done without the arrester manufacturer's consent [S2].\n\n**What the manuals say about surge arresters**\n- No one should work on or touch surge arresters while they are connected to the energized source [S6].\n- Most arrester maintenance has to be done with the circuit de-energized. Visual inspections and infrared scans can be done while it's energized [S9].\n- Cleaning the insulator and checking connections is listed every 3–6 years, depending on the surrounding conditions, following the manufacturer's instruction manuals [S9].\n\n**If the manufacturer approves washing, the live-washing guidance (TM 5-684) applies:**\n- Each facility should write its own procedures based on its voltage levels, contaminants and equipment. Asking the local utility about its live-washing practices is recommended [S1].\n- Never use water with a resistivity below 1,000 ohm-cm. Measure it regularly during washing, especially in hot weather, and don't add soap, detergent, antifreeze or alcohol [S2].\n- Nozzle-to-conductor distance, water resistivity, water pressure and nozzle opening size all affect how much leakage current can reach the operator through the water stream [S1].\n- Wash often enough that contamination never goes past the acceptable limit, because past that point flashover accidents can happen during live washing [S1].\n- Minimum distance from energized parts: 2 ft (0.6 m) for 2.1–15 kV and 2.33 ft (0.71 m) for 15.1–35 kV [S4].\n- Full procedures are in ANSI/IEEE 957 [S1][S4].\n\nThese manuals are older US documents (US Army 1996; Bureau of Reclamation 2005), so check them against your current facility rules and the arrester manufacturer's instructions."
+  },
+  {
+    "role": "sources",
+    "content": [
+      {
+        "id": "S1",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "4-65. Live-line operations.",
+        "pages": "66",
+        "text": "(1) Facility procedures. Each facility should develop procedures based on their level of voltages, contaminants, and available equipment. Using advice from the local utility concerning their energized insulator washing practices is recommended. (2) Energized cleaning methods. Energized cleaning methods include the use of high pressure, medium-pressure,and low-pressure water; compressed air with abrasive dry cleaning compounds; and wiping with burlap cleaning hammocks using hot sticks. All of these procedures are covered in ANSI/IEEE 957. (3) Technical considerations of pressurized water cleaning. Certain items influence the effectiveness of pressurized water cleaning performance and the leakage current that can pass to the operator’s body from the water stream. These items are the nozzle conductor distance, the water’s resistivity, the water pressure, and the nozzle-orifice diameter. Wind can interfere with the efficiency of the water spray. The washing interval must be such as to avoid flashover accidents during hot-line washing, which can occur when the acceptable limit of contamination has been exceeded. Some points, covered in more detail in ANSI/IEEE 957, are as follows: (a) Water resistiuity ."
+      },
+      {
+        "id": "S2",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "4-65. Live-line operations.",
+        "pages": "66",
+        "text": "Some points, covered in more detail in ANSI/IEEE 957, are as follows: (a) Water resistiuity . Water having a resistivity greater than 1500 ohm-centimeters can usually be obtained from city water system hydrants. This is an acceptable low-level resistivity. Water resistivity changes inversely with temperature and must be measured periodically during washing operations, especially in hot weather. In no case should water be used having a resistivity of below 1,00 0 ohmcentimeters. No soap, detergents, anti-freeze, or alcohol should be added. (b) Nozzle type.A jet nozzle is more suited to transmission (high-voltage) systems because wind effects the spray less and the spray range is greater. The spray nozzle is suited for distribution (mediumvoltage) systems. (c) Apparatus. Consult manufacturers when washing nonceramic insulators. Bushings made of porcelain must be treated with great care and the effects of water pressure and volume and the mechanical support provided the bushing must be considered. Energized washing of surge arresters may impose severe electrical stresses on the arresters due to voltage imbalance and should not be done without the consent of the arrester manufacturer."
+      },
+      {
+        "id": "S3",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "9-8. Maintenance of surge arresters.",
+        "pages": "117",
+        "text": "(a) Damaging fumes or vapors. (b) Excessive dirt or other current-conducting deposits. (c) Excessive humidity, moisture, dripping water, steam, or salt spray. (d) Abnormal vibrations or shocks. (e) Ambient temperatures in excess of 40 degrees C. (5) Any external gaps are free from foreign objects and set at proper spacings. b. Electrical tests. Visual inspection will not always detect a damaged arrester. Interior damage may result from a broken element, presence of moisture, a severe direct lightning stroke, or the use of an arrester with an incorrect rating. Sometimes these conditions will cause radio interference. Electrical tests, to detect inferior arrester units, may be made either in the field or shop. Tests must be made strictly in accordance with manufacturer’s recommendations, and the results interpreted in line with manufacturer’s criteria. (1) Power factor tests . Each type and class of lightning arrester has a specific power factor when new. Periodic testing of a unit will show little deviation from the original (when new) power factor, so long as it remains in good operating condition."
+      },
+      {
+        "id": "S4",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "4-65. Live-line operations.",
+        "pages": "66",
+        "text": "Energized washing of surge arresters may impose severe electrical stresses on the arresters due to voltage imbalance and should not be done without the consent of the arrester manufacturer. (4) Safety. Follow facility rules and general industry practices as covered in ANSI/IEEE 957. The OSHA safe working distance (from Table V-l of Subpart V, Section 1926.950) is the minimum distance recommended for personnel adjacent to energized objects at any time. This distance applies to the phase-to-phase voltage and is 2 feet (0.6 meters) for 2.1- to 15-kilovolt energized parts and 2.33 feet (0.71 meters) fo r 15.1- to 35-kilovolt energized parts. e. Other procedures. Cutting out and replacing live conductors requires supporting the conductors and providing a temporary jumper to bypass the current while the splice is completed. The bypass uses hot-line clamps as ‘does tapping a conductor. Installation of hot-line clamps, armor rods, and vibration dampers should follow manufacturer’s hotline instructions. Phasing-out requires a phasetester, which should be connected in accordance with the manufacturer’s instructions. Aerial lifts are required to be constructed to meet ANSI/SIA A92.2."
+      },
+      {
+        "id": "S5",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "5-2. General construction guidance.",
+        "pages": "69",
+        "text": "Lightning protection and grounding. Lightning protection for aerial to underground primary cable connections, and grounding and bonding of underground cables, contribute to the protection of the cables and to the safety of the system. (1) Surge arresters . When a transition is made between overhead conductors and underground or submarine primary cables, facility practice requires that a surge arrester be installed at the termination connecting insulated underground cables to aerial bare conductors. A ground rod should be installed and the metallic sheath or armor of the cable bonded to that ground installation. The surge arrester then protects the primary cable from switching or lightning surge overvoltages which could overstress the cable insulation. Secondary cables are usually protected from these over-voltages by primary surge arresters located at pole o r groundmounted transformer installations. (2) Grounding and bonding . All noncurrentcarrying conductive materials in the structure and any neutrals must be grounded. Most standard structures are provided with a driven ground rod."
+      },
+      {
+        "id": "S6",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "9-8. Maintenance of surge arresters.",
+        "pages": "117",
+        "text": "It is recommended that units found to be defective be replaced rather than repaired: Where an arrester is composed of two or more individually complete units, each unit should be tested separately. Thus, a bad unit may readily be replaced and the good units retained. Surge arresters are almost always applied with one terminal connected to an electrically energized source and one terminal to ground. No work should be done, or contact made with surge arresters, when connected to the energized source. a. Visual inspections. Visual inspection should be made periodically to ensure that: (1) The line lead is securely fastened to the line conductor and the arrester. (2) The ground lead is securely fastened to the arrester terminal and ground. (3) The arrester housing is clean and free from cracks, chips, or evidence of external flashover. (4) The arrester is not located in such a manner as to be subject to: (a) Damaging fumes or vapors. (b) Excessive dirt or other current-conducting deposits. (c) Excessive humidity, moisture, dripping water, steam, or salt spray. (d) Abnormal vibrations or shocks."
+      },
+      {
+        "id": "S7",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "4-65. Live-line operations.",
+        "pages": "66",
+        "text": "Energized washing of surge arresters may impose severe electrical stresses on the arresters due to voltage imbalance and should not be done without the consent of the arrester manufacturer. (4) Safety. Follow facility rules and general industry practices as covered in ANSI/IEEE 957. The OSHA safe working distance (from Table V-l of Subpart V, Section 1926.950) is the minimum distance recommended for personnel adjacent to energized objects at any time. This distance applies to the phase-to-phase voltage and is 2 feet (0.6 meters) for 2.1- to 15-kilovolt energized parts and 2.33 feet (0.71 meters) fo r 15.1- to 35-kilovolt energized parts. e. Other procedures. Cutting out and replacing live conductors requires supporting the conductors and providing a temporary jumper to bypass the current while the splice is completed. The bypass uses hot-line clamps as ‘does tapping a conductor. Installation of hot-line clamps, armor rods, and vibration dampers should follow manufacturer’s hotline instructions. Phasing-out requires a phasetester, which should be connected in accordance with the manufacturer’s instructions. Aerial lifts are required to be constructed to meet ANSI/SIA A92.2."
+      },
+      {
+        "id": "S8",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "Section II-SURGE (LIGHTNING) ARRESTERS 9-5. Definition of a surge arrester.",
+        "pages": "116",
+        "text": "A surge arrester is a protective device for limiting surge voltages on equipment by discharging or bypassing surge current. Surge arresters allow only minimal flow of the 60-hertz-power current to ground. After the high-frequency lightning surge current has been discharged, a surge arrester, correctly applied, will be capable of repeating its protective function until another surge voltage must be discharged. Surge arresters used for protection of exterior electrical distribution lines will be either of th e metaloxide or gapped silicon-carbide type. Expulsion-type units are no longer used. a. Metal-oxide type. A metal-oxide surge-arrester (MOSA) utilizing zinc-oxide blocks provides the best performance, as surge voltage conduction starts and stops promptly at a precise voltage level, thereby improving system protection. Failure is reduced, as there is no air gap contamination possibility; but there is always a small value of leakage current present at power frequencies. Therefore, the arrester’s maximum power-frequency continuous operating voltage (MCOV) can not be exceeded. b. Gapped silicon-carbide type . Silicon-carbide has more nonlinearity than zinc-oxide."
+      },
+      {
+        "id": "S9",
+        "document": "FIST 4-1B Maintenance Scheduling for Electrical Equipment (US Bureau of Reclamation, 2005)",
+        "section": "2. Annunciators 2.1 General",
+        "pages": "24-25",
+        "text": "Functional testing of annunciators also is recommended after a major outage or after modifications that affect wiring and cabling in the plant. Maintenance or Test Recommended Interval Reference Operational test Each shift – staffed plants Each visit – unstaffed plants NFPA 70B, 3.3.6; 8.9.6.1; 21.4.11; Annex B.1.22 Functional test Annually Reclamation Recommended Practice Lightning or surge arresters provide protection for important equipment from high-energy surges. These arresters are static devices which require fairly infrequent maintenance. Most maintenance must take place while the associated circuit is de-energized. However, crucial visual inspections and infrared scans can take place while energized. Review equipment rating 5 years NERC Planning Standard FAC-009-1 Visual inspection with binoculars Quarterly to semiannually NFPA 70B, 8.9.2.1 Annex I Table I.1 Clean insulator and check connections 3-6 years Ambient dependent Manufacturer’s instruction manuals Doble test (power frequency dielectric loss, direct current [DC] insulation resistance, power factor) 3-6 years Ambient dependent Doble Test Data Reference Book NFPA 70B, 8.9.2.2 Annex I Table I.1 Replace all silicon carbide arresters with metal oxide varistor type As soon as possible PEB No."
+      },
+      {
+        "id": "S10",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "9-4. Surge limiting protective device requirements.",
+        "pages": "116",
+        "text": "A surge limiting protective device must limit transient over-voltages or surge voltages that could damage apparatus. The device must bypass the surge to ground and discharge severe surge currents of high magnitude and long duration without injury. The device must continuously withstand the rated power voltage for which it is designed. The device’s protective ratio is the maximum surge voltage it will discharge, compared to the maximum crest power voltage it will withstand following discharge. Surge arresters provide the most accepted method of surge limiting protection, since they provide the highest degree of surge elimination. Other methods include shielding lines and equipment from direct lightning strokes; and providing devices designed to divert or change the wave form of the surge, such as protective gaps, surge capacitors, and bypass resistors. A surge arrester is a protective device for limiting surge voltages on equipment by discharging or bypassing surge current. Surge arresters allow only minimal flow of the 60-hertz-power current to ground."
+      }
+    ]
+  }
+]

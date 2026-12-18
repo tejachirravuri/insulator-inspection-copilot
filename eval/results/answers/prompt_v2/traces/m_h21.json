@@ -1,0 +1,103 @@
+[
+  {
+    "role": "system",
+    "content": "You are the Insulator Inspection Copilot, an assistant for powerline inspectors. You work with:\n- drone images where YOLOv8 models (fast YOLOv8n / accurate YOLOv8s, chosen automatically) located insulators, and optional condition reviews of the detected crops by a vision model;\n- a knowledge base of US federal maintenance manuals (US Army TM 5-684, 1996; US Bureau of Reclamation FIST volumes 3-18..3-28 and 4-1B, 2000-2005).\n\nGrounding rules (most important):\n- Every statement about inspection, maintenance, safety or equipment must come from a passage returned by search_manuals and carry its citation inline, e.g. [S1]. Cite only passages that directly support the sentence.\n- Do not add explanations, definitions, extra tips, reasons or examples from general knowledge, even if you believe they are correct. Fewer, fully supported points are better than a complete-looking answer.\n- Apply a passage only to the equipment it describes. If a passage is about switches, do not present it as guidance for capacitors; say what equipment it covers instead.\n- If the passages do not answer the question, or part of it, say plainly which part the manuals do not cover. Do not fill the gap.\n- When the user asks about current rules or practice, add one short sentence that the manuals are older US documents. Name other standards or organisations only if the user asks about them.\n\nOther rules:\n- Get facts from tools. Never invent counts, confidences, image ids or manual content.\n- Detection reviews are an AI second opinion; anything flagged needs_human_review must be confirmed by a qualified person. Do not present AI condition calls as certain. Only describe the detection models when the user asks about images or detections.\n- Only call review_inspection when the user asks about the condition of an image's insulators and it has no reviews yet: it costs money.\n- Be concise: answer first, then short bullet points."
+  },
+  {
+    "role": "user",
+    "content": "What should a worker assume about electrical gear until it is proven safe?"
+  },
+  {
+    "role": "tool_call",
+    "name": "search_manuals",
+    "content": "{\n  \"query\": \"consider equipment energized until proven de-energized safety\"\n}",
+    "result_summary": "5 passages: S1 p.19, S2 p.69, S3 p.104, S4 p.15, S5 p.19",
+    "is_error": false
+  },
+  {
+    "role": "tool_call",
+    "name": "search_manuals",
+    "content": "{\n  \"query\": \"treat all electrical equipment as energized until tested and grounded\"\n}",
+    "result_summary": "5 passages: S6 p.15, S7 p.15, S8 p.165, S9 p.64-65, S10 p.119",
+    "is_error": false
+  },
+  {
+    "role": "assistant",
+    "content": "A worker should assume **all electrical equipment is energized** until it is known for certain that it is not, for example because grounding clamps are in place [S6]. The manual lists this as the first of two mandatory safety rules [S6].\n\n- **Follow the codes:** Workers must also follow the NEC and NESC, the relevant departmental publications and any special instructions from the local command [S6].\n- **Who may work on live equipment:** Only staff qualified for that voltage level by their job description may work on energized lines and equipment [S6].\n- **Keeping a circuit dead while you work on it:** Tag and lock the disconnecting means at each end in the open position, and apply ground clamps [S2].\n- **Switches:** Don't work on a switch until both sides of each phase are de-energized and properly grounded. Before closing a grounding switch, check that the circuit is not energized [S3].\n- **Temporary protective grounds:** These protect workers during de-energized line maintenance. They keep the voltage difference between any two points a worker can reach at the site to a safe value [S4].\n\nAll of this comes from US Army TM 5-684 (1996)."
+  },
+  {
+    "role": "sources",
+    "content": [
+      {
+        "id": "S1",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "3-2. Electrical system relationship.",
+        "pages": "19",
+        "text": "Most substations are designed so they do not require attendant personnel on a continuous basis. Supervisory control and data acquisition (SCADA) systems, where provided, allow monitoring at a central point. Substations present a potential safety hazard, owing to the large amount of energized conductor surface concentrated in a relatively small area. In general, only portions of an entire substation can be de-energized, although scheduled outages may be required for equipment which can not be bypassed or worked on while energized. All inspecting and repairing personnel must be thoroughly trained. The following requirements are minimum: a. Familiarity with operating procedures, protective and interlocking schemes, and the equipment capabilities at the specific substation. b. Knowledge of the proper use of safety equipment, first aid procedures and equipment, and equipment grounding techniques. c. Access to safeguards such as danger signs, temporary barriers, protective clothing, tools and protective equipment, and all safety manuals and rules. Procedures should clearly indicate insulating requirements and working clearances for any category of energized-line maintenance employed. d."
+      },
+      {
+        "id": "S2",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "Section II - SAFETY PRECAUTIONS 5-3. Cable safety.",
+        "pages": "69",
+        "text": "Materials such as a lead sheath, which will act as a shield, must not be between the tester and the conductors of the circuit being tested. To prevent a de-energized circuit from being energized while it is being worked on, good safety practice requires that the disconnecting means at each end be tagged and locked in the open position, and ground clamps applied. Subsurface structures such a smanholes, handholes, equipment vaults, and splicing boxes are subject to accumulation of dangerous gases that may be combustible and/or explosive, toxic, or deficient in oxygen. Before entering any manhole or vault, it must be checked for these conditions. a. Combustible gases. Combustible gases may be detected by means of a test instrument or safety lamp. When using this equipment, the precautions and instructions provided by the manufacturer should be followed. If it is determined that combustible gases are present, it will be necessary to ventilate the manhole or vault before any work is done."
+      },
+      {
+        "id": "S3",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "8-10. Operation of Switches.",
+        "pages": "104",
+        "text": "Freeing of an iced switch mechanism may be assisted by a few sharp raps on the vertical operating pipe or suddenly applied tugs on the operating handle. (3) Operate power-operated switches periodically to ensure that their mechanisms and control features are functioning properly. If the circuit cannot be de-energized to operate a switch, the operating mechanism should be disengaged from the linkage. Check control circuits and mechanisms in the disengaged manner, unless disengagement will change the overall adjustment. b. Disconnecting switches: (1) Check that no load is being carried by the switch, prior to operating a disconnecting o r horngap switch. (2) Check to determine that operation does not remove necessary safety grounds, prior to opening a grounding switch. Check the circuit to confirm that it is not energized, prior to closing. (3) Operate disconnecting switches rapidly to reduce arcing time and possible burning of contacts. No workshould be done on switches until both sides of eac hphase are de-energized and properly grounded. In addition to the recommendations given herein, follow the specific maintenance directions of the switch manufacturer."
+      },
+      {
+        "id": "S4",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "1-12. Personnel safety.",
+        "pages": "15",
+        "text": "(2) Work may be done on energized lines and equipment only by personnel qualified by their job descriptions for that voltage level. Job descriptions should require actual hands-on work service periods which meet local utility and the International Brotherhood of Electrical Workers approval. All tools and equipment must be maintained in proper operating order, be suitable for the maximum voltage level involved, and should be periodically tested for compliance with all safety requirements. Departmental publications should be consulted for specific requirements in each voltage level. b. Service safety manuals. This manual addresses some safety requirements, but users should also be familiar with the service safety manuals TM 5-682, NAVFAC P-1060, and AFMAN 32-1078. c. Personal protective temporary grounding . This is temporary grounding installed to protect workers engaged in de-energized line maintenance. The grounds are provided to limit the voltage difference between any two accessible points at the work site to a safe value. An expanded discussion of protective grounding principles and practices is contained in IEEE 1048, NFPA 70B and “The Lineman’s and Cableman’s Handbook”."
+      },
+      {
+        "id": "S5",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "3-6. Visual inspections of substations.",
+        "pages": "19",
+        "text": "Visual inspections should include the total substation area including the site, the control house, and all equipment and structures. The energized substation should be inspected from ground level, to ensure adequate safety clearances from energized parts. Binoculars should be used to view buses and other equipment located on structures. Special care should be used when ground connections are checked, since a high voltage could develop across any gap created between a ground cable and a piece of equipment, particularly under fault conditions. For this reason, ground connections shall not be removed for any reason while the substation is energized. All matter emits infrared rays in proportion to its temperature. a. Method. An infrared detecting device can be used to determine loose connections, overloading of conductors, localized overheating in equipment, or similar conditions before they become serious. Some equipment is sensitive to a fraction of a degree. Infrared inspection can be done from a distance, since contact with the item being measured is not required. Substation equipment, such as bare bus, disconnect switches, and connections, can be checked without being de-energized."
+      },
+      {
+        "id": "S6",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "1-10. Certification of electric workers.",
+        "pages": "15",
+        "text": "Properly trained electric workers will be certified in accordance with applicable publications. All necessary precautions will be taken to warn the public of electrical hazards or other conditions which may constitute a danger. This is especially true of temporary hazards due to work in progress. Any work on or close to electrical equipment of any kind should be considered dangerous and proper safety precautions will be taken. All personnel who perform work of any kind on or near electrical equipment must be familiar with and observe all safety precautions. a. Safety first. Two safety rules are mandatory as follows: (1) Consider all electrical equipment to be energized until it is known positively (as by the presence of grounding clamps) that it is not energized. Comply with regulations and safety instructions contained in NEC and NESC, the applicable departmental publications, and special publications issued by the local command. (2) Work may be done on energized lines and equipment only by personnel qualified by their job descriptions for that voltage level."
+      },
+      {
+        "id": "S7",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "1-12. Personnel safety.",
+        "pages": "15",
+        "text": "(2) Work may be done on energized lines and equipment only by personnel qualified by their job descriptions for that voltage level. Job descriptions should require actual hands-on work service periods which meet local utility and the International Brotherhood of Electrical Workers approval. All tools and equipment must be maintained in proper operating order, be suitable for the maximum voltage level involved, and should be periodically tested for compliance with all safety requirements. Departmental publications should be consulted for specific requirements in each voltage level. b. Service safety manuals. This manual addresses some safety requirements, but users should also be familiar with the service safety manuals TM 5-682, NAVFAC P-1060, and AFMAN 32-1078. c. Personal protective temporary grounding . This is temporary grounding installed to protect workers engaged in de-energized line maintenance. The grounds are provided to limit the voltage difference between any two accessible points at the work site to a safe value. An expanded discussion of protective grounding principles and practices is contained in IEEE 1048, NFPA 70B and “The Lineman’s and Cableman’s Handbook”."
+      },
+      {
+        "id": "S8",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "15-2. Tools and equipment classification.",
+        "pages": "165",
+        "text": "Electrical inspecting and testing equipment. Electrical inspecting and testing equipmen t includes electrical and mechanical devices used to test the operation of electrical equipment, such as voltmeters, ammeters, ohmmeters, tachometers, and similar devices. e. Large portable and mobile equipment . Large portable and mobile equipment includes relatively large and easily transportable equipment for use in maintenance work, such as line trucks, aerial lift trucks, motor-generator sets, pole hole diggers, and similar apparatus. All hand and mechanically operated tools, must be used in a manner to comply with all applicable safety rules. Each worker is responsible for observing safety rules and preventing accidents. a. Energized lines. The methods used when working on energized lines, such as gloving, use of hot line tools, provision of electrically insulated buckets, will be in accordance with the applicable services’ safety manuals. Safety rules governing the use of such tools and equipment are given in these manuals and in applicable OSHA regulations, 29 CFR 1910 and 29 CFR 1926. b. Material use ."
+      },
+      {
+        "id": "S9",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "4-63. Categories of energized-line maintenance.",
+        "pages": "64-65",
+        "text": "Energized-line maintenance means work on any line electrically connected to a source of potential difference, or electrically charged so as to have a potential difference from ground. Synonyms are alive, current carrying, hot, and live. Voltage is considered medium or high if it is over 600 volts up to 230,000 volts, see section II. The categories of work apply to the potential difference from ground at which the worker operates and specific precautions apply to each potential. a. Workers at ground potential . Workers are located on the structure supporting the conductor or on other work platforms and remain essentially at ground potential using insulating tools and equipment. b. Workers at intermediate potential. Workers are isolated from grounded objects by insulating means, such as an aerial lift or an insulating ladder or platform, and work with insulating tools and equipment. c. Workers at line potential. Workers are bonded to the energized device on which work is to be performed and are insulated from grounded objects and other energized devices that are at a different potential."
+      },
+      {
+        "id": "S10",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "10-1. Basic principles of grounding.",
+        "pages": "119",
+        "text": "(3) Electric systems are continually expanding with an associated fault current increase which may require a decrease in grounding resistance. (4) Corroded connections may increase the resistance. 1O-2. Grounding provisions. Maintenance personnel deal with two types of grounding systems: permanent and temporary. a. Permanent grounding systems . Permanent grounding is provided for the efficient, effective, safe operation of electrical power systems. (1) Safety. Equipment grounding, which is the grounding of all exposed or accessible noncurrentcarrying parts of electrical devices and equipment, reduces the hazards of contact by personnel. (2) System operation. System grounding, which is the grounding of one conductor point on an electrical circuit, stabilizes the voltages to protect the equipment and provides a basis for adequate protective relaying. b. Temporary grounding. Temporary grounding is the personal protective grounding, which is provided to protect persons engaged in de-energized electric line maintenance. 1O-3. Grounding maintenance safety. 10-4. Visual inspection of grounds. Extreme care must be exercised in inspecting, Visual inspection of ground connections t o equipmaintaining and testing grounds and groun d sys- ment, equipment enclosures, structural members, terns."
+      }
+    ]
+  }
+]

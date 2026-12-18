@@ -15,7 +15,8 @@ switching for real-time UAV insulator inspection (TU Chemnitz).
 
 *A real answer from the agent: it queried the inspection database (which detections are flagged
 and why), searched the manuals, cited the passages `[S1]`, `[S4]`, and shows its tool calls,
-tokens and cost (here 3 tool calls, 12.9k tokens, $0.069).*
+tokens and cost (here 3 tool calls, 12.9k tokens, $0.069; captured with prompt v1, see
+answer quality below).*
 
 ![Detection with vision review on an openly licensed photo](docs/images/detection_review.png)
 
@@ -100,32 +101,43 @@ materialized views would remove most of that.
 | Manual question on the Azure deployment (13 s end to end) | 2 | 8.2k | $0.048 |
 
 **Answer quality, end to end** (36 cases through the real agent; judge Claude Sonnet 5.5, a
-different model from the app's Opus 5.5;
-[eval/results/answers/full](eval/results/answers/full/summary.json)):
+different model from the app's Opus 5.5; results per prompt version in
+[eval/results/answers](eval/results/answers/)):
 
-| Case type | What is checked | Result |
-|---|---|---|
-| Manual questions (24: 12 development, 12 held-out) | correct against the reference answer (judge) | 24 / 24 |
-| | the right passage was retrieved and cited (programmatic) | 24 / 24 |
-| | **fully faithful**: no claim beyond the retrieved passages (judge) | **6 / 24** (1.75 unsupported claims per answer on average) |
-| Data questions (8; truth computed live in SQL) | the expected numbers appear / the right tool was used | 8 / 8, 8 / 8 |
-| Out-of-scope (4, e.g. DIN EN 50341 clearances) | declines and invents no value (judge) | 4 / 4 |
+| Case type | What is checked | Prompt v1 | **Prompt v2** (current) |
+|---|---|---|---|
+| Manual questions, 12 held-out | **fully faithful**: no claim beyond the retrieved passages (judge) | 4 / 12 | **11 / 12** |
+| | unsupported claims per answer | 1.17 | **0.08** |
+| Manual questions, 12 development | fully faithful | 2 / 12 | 10 / 12 |
+| | unsupported claims per answer | 2.33 | 0.33 |
+| All 24 manual questions | correct against the reference answer (judge) | 24 / 24 | 24 / 24 |
+| | the right passage was retrieved and cited (programmatic) | 24 / 24 | 24 / 24 |
+| Data questions (8; truth computed live in SQL) | expected numbers appear / right tool used | 8 / 8, 8 / 8 | 8 / 8, 8 / 8 |
+| Out-of-scope (4, e.g. DIN EN 50341 clearances) | declines and invents no value (judge) | 4 / 4 | 4 / 4 |
+| Run | cost incl. judge / median latency | $1.49 / 9.4 s | $1.43 / 6.6 s |
 
-The run cost $1.49 (median $0.042 per case including the judge); median latency 9.4 s.
+How this was measured, in order:
+1. **v1 found the weakness:** answers were correct and cited the right passage, but added
+   material that is not in the passages: general knowledge from the model ("sea fog makes it
+   worse"), a passage about switches applied to capacitors, and caveats that the v1 system
+   prompt itself asked for (pointing to DIN EN / IEC).
+2. **Decision rule fixed before the change:** adopt v2 only if held-out faithfulness improves
+   and correctness, data and out-of-scope results do not get worse.
+3. **v2** ([agent.py](src/inspection_copilot/agent.py), `PROMPT_VERSION`): every statement
+   about inspection, maintenance or safety needs a cited passage; no general-knowledge
+   additions; a passage applies only to the equipment it describes; other standards are named
+   only when asked. The rule was met; answers stayed substantive (median 209 vs. 233 words).
+   The remaining unfaithful answers are small over-inferences, not invented advice.
 
-What this shows:
-* **Correctness saturates**: these questions are too easy to separate variants on; the
-  discriminating metric is faithfulness.
-* **Faithfulness is the weakness**: answers are right and cite the right passage, but add
-  material that is not in the passages. Two kinds: general knowledge from the model ("sea fog
-  makes it worse") and caveats that the system prompt itself asks for (pointing to DIN EN /
-  IEC). The evaluation exposed that conflict in my own prompt.
-* **Judge checks:** before the run, the judge rated the reference answer correct and rejected an
-  empty answer, "I don't know" and an answer to a different question; for out-of-scope it
-  accepted a refusal and rejected an invented value. A blind human review of 10 judged cases
-  is prepared in [human_review.md](eval/results/answers/full/human_review.md); agreement is not
-  measured yet.
-* One run, small n: confidence intervals are wide (faithfulness 0.25 ± 0.18).
+Caveats:
+* **Correctness saturates** on these questions; faithfulness is the discriminating metric.
+* **The held-out split is not fully blind:** two held-out answers were read while diagnosing
+  v1. Both prompts were graded by the same judge, so judge bias affects both equally.
+* **Judge checks:** before the first run, the judge rated the reference answer correct and
+  rejected an empty answer, "I don't know" and an answer to a different question; for
+  out-of-scope it accepted a refusal and rejected an invented value. Agreement with a human
+  grader is not measured ([blind review sheet](eval/results/answers/full/human_review.md)).
+* One run per prompt, small n: treat differences of one or two cases as noise.
 
 ## Run it
 

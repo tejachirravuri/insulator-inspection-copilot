@@ -95,7 +95,13 @@ different model from the app): manual questions 24/24 correct and 24/24 cite the
 but only 6/24 fully faithful (1.75 unsupported claims per answer); data questions 8/8 against
 live SQL; out-of-scope 4/4 declined. Correctness saturates, faithfulness discriminates. The
 unsupported claims are model general knowledge plus caveats the system prompt itself requests
-(DIN EN / IEC), a prompt conflict the eval surfaced. Judge sanity-checked with oracle, empty,
+(DIN EN / IEC), a prompt conflict the eval surfaced. **Fix (prompt v2):** every statement about
+inspection, maintenance or safety needs a cited passage, no general-knowledge additions, passages
+apply only to the equipment they describe, other standards only when asked. With a decision rule
+fixed beforehand (held-out faithfulness must improve, nothing else may get worse): held-out
+fully faithful 4/12 -> 11/12, development 2/12 -> 10/12, correctness 24/24 unchanged, data 8/8,
+out-of-scope 4/4, median latency 9.4 s -> 6.6 s. Caveat: two held-out answers were read while
+diagnosing v1, so the held-out split is not fully blind. Judge sanity-checked with oracle, empty,
 "I don't know" and wrong-question answers; blind human review of 10 cases prepared. Cost $1.49
 (pilot estimate $1.48), median 9.4 s per question.
 

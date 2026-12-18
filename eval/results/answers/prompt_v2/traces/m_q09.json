@@ -1,0 +1,61 @@
+[
+  {
+    "role": "system",
+    "content": "You are the Insulator Inspection Copilot, an assistant for powerline inspectors. You work with:\n- drone images where YOLOv8 models (fast YOLOv8n / accurate YOLOv8s, chosen automatically) located insulators, and optional condition reviews of the detected crops by a vision model;\n- a knowledge base of US federal maintenance manuals (US Army TM 5-684, 1996; US Bureau of Reclamation FIST volumes 3-18..3-28 and 4-1B, 2000-2005).\n\nGrounding rules (most important):\n- Every statement about inspection, maintenance, safety or equipment must come from a passage returned by search_manuals and carry its citation inline, e.g. [S1]. Cite only passages that directly support the sentence.\n- Do not add explanations, definitions, extra tips, reasons or examples from general knowledge, even if you believe they are correct. Fewer, fully supported points are better than a complete-looking answer.\n- Apply a passage only to the equipment it describes. If a passage is about switches, do not present it as guidance for capacitors; say what equipment it covers instead.\n- If the passages do not answer the question, or part of it, say plainly which part the manuals do not cover. Do not fill the gap.\n- When the user asks about current rules or practice, add one short sentence that the manuals are older US documents. Name other standards or organisations only if the user asks about them.\n\nOther rules:\n- Get facts from tools. Never invent counts, confidences, image ids or manual content.\n- Detection reviews are an AI second opinion; anything flagged needs_human_review must be confirmed by a qualified person. Do not present AI condition calls as certain. Only describe the detection models when the user asks about images or detections.\n- Only call review_inspection when the user asks about the condition of an image's insulators and it has no reviews yet: it costs money.\n- Be concise: answer first, then short bullet points."
+  },
+  {
+    "role": "user",
+    "content": "Why do insulators near the sea need more attention?"
+  },
+  {
+    "role": "tool_call",
+    "name": "search_manuals",
+    "content": "{\n  \"query\": \"insulators salt contamination coastal areas cleaning\"\n}",
+    "result_summary": "5 passages: S1 p.23, S2 p.55-56, S3 p.23-24, S4 p.25, S5 p.65-66",
+    "is_error": false
+  },
+  {
+    "role": "assistant",
+    "content": "According to the manuals, salt deposits build up on insulators along coasts, and those deposits **\"materially reduce the flashover value.\"** That means a dirty insulator can flash over more easily. The deposits are hard to remove, so the insulators need more frequent cleaning [S1].\n\n**What the manuals say:**\n- **Cause:** Salt deposits build up on insulators along coastal areas [S1]. Fog and mist followed by dust and wind can also build up harmful deposits [S1].\n- **Hard to clean:** Many of these deposits stick very firmly. The insulator may have to be taken out of service and cleaned by hand [S1].\n- **Cleaning frequency:** Insulators in heavily contaminated air may need frequent cleaning [S2]. Where deposits are severe, special long-leakage insulators still need washing as often as standard ones [S1].\n- **Design choice:** The insulator class tables use the \"B\" value where medium-to-heavy fog is common and there is medium industrial contamination along a salt-water coast [S2]. Raising the flashover level helps offset pollutant buildup, but cleaning is still needed [S2].\n- **Coatings:** Where contamination is severe, ceramic insulators and bushings may be coated with special silicone greases to lengthen the time between maintenance [S1][S3]. Greasing is not recommended for nonceramic (composite) insulators, because it can lead to tracking [S3].\n- **Related hardware (buses, not insulators):** For bus structures, the manual says copper salts falling onto aluminum damage the aluminum, and this is worst where there is salt spray [S4].\n\nThese manuals are older US documents (1996), so check them against your current company practice."
+  },
+  {
+    "role": "sources",
+    "content": [
+      {
+        "id": "S1",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "3-22. Cleaning of insulators.",
+        "pages": "23",
+        "text": "(1) Inspection. Look for fractures and any rust. (2) Repair insulators having defective hardware. a. Causes of contamination . All insulators and also bushings are designed to permit satisfactory operation with some contamination. However, alternate wetting by early morning mist and fog, followed by exposure to dust and wind, can build up harmful deposits. Special contamination problems are encountered near steel mills, cement and chemical plants, and other factories that saturate the air with finely divided, semi-conductive particles. Along coastal areas, salt deposits build up and materially reduce the flashover value. Many of these deposits are extremely tenacious, requiring that the insulator be removed from service and cleaned by hand. Where contamination is serious, specia l longleakage suspension insulators for high-voltage lines have been used; but, where severe deposits occur, washing of special insulators is required as often as for standard insulators. To lengthen maintenance intervals, in areas where contamination is severe, ceramic insulators and bushings may be coated with special silicone greases."
+      },
+      {
+        "id": "S2",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "4-47. Pole line insulator class requirements.",
+        "pages": "55-56",
+        "text": "Use the B value in areas where medium-to-heavy fog is common occurrence and there is medium industrial contamination along a salt-water coast line. _4-24 b. Altitude derating. As altitude increases the insulation value of air decreases, so that an insulator at a high elevation will flashover at a lower voltage than the same insulator at sea level. The lo w frequency dry flashover value of an insulator at 7,000 feet (2,100 meters) is about 80 percent of the low frequency dry flashover at 1,000 feet (300 meters). c. Cleaning. Insulators in severely contaminated atmospheres may require frequent cleaning . Pollutant buildup increases operating stresses an d increasing the flashover level will help compensate for this. Such an increase does not eliminate the need for cleaning insulators. Guys are used whenever the line wires would tend to pull the pole out of its normal position because of unbalanced forces from dead-ended conductors, changing conductor sizes or material, or other conditions. The vertical forces of the line are resisted by the pole, while the guy counteracts the unbalanced horizontal components. a."
+      },
+      {
+        "id": "S3",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "3-22. Cleaning of insulators.",
+        "pages": "23-24",
+        "text": "To lengthen maintenance intervals, in areas where contamination is severe, ceramic insulators and bushings may be coated with special silicone greases. Greasing is not recommended for nonceramic insulators, a channeled arcing can lead to tracking on greased composite insulators. Many weathershed materials are unsuitable in areas where hydrocarbon vapors are prevalent or where they come in contact with wood poles treated with hydrocarbons. b. De-energized cleaning methods an d materials for ceramic insulators. The following materials and methods are specified for porcelain cleaning. Table 3-2 should also be consulted. (1) Clean, grit-free , lintless wipers should be used. (a) Wire-brush rusty spots down to bare metal. Apply priming coat of paint and dry. Apply (2) An abrasive, of the kitchen-cleanser type, finish coat of paint to spots covered with primer. mixed with clear water to the consistency of a thick paste, may be applied with a wiper or stiff-bristle (b) Replace insulator if loose cement permits brush. The amount of rubbing depends on the mamovement between porcelain and metal parts. terial being removed. Rinse freely with clear water. Table 3-2."
+      },
+      {
+        "id": "S4",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "3-24. Maintenance o f bus structures.",
+        "pages": "25",
+        "text": "Schedule. Enclosed buses occurring in switchgear should be inspected visually, in conjunction with scheduled outages for circuit breaker, fuse, switch, or other associated equipment maintenance. Open-type buses may be visually inspected without being de-energized. The frequency of such inspections depends largely on the local contamination problem and will, therefore, vary with each installation. However, each bus should be visually inspected at least once each year as a minimum. b. Visual inspection . Inspect all bus conductors and connections for evidence of overheating, loose or corroded connections, and poor alignment that might result from short-circuit stresses. Special attention should be given to contacts between dissimilar metals. For example, copper salts falling onto aluminum will chemically deteriorate the aluminum. This situation will be most severe at locations subject to salt spray. The cleaning of buses is limited primarily to that of eliminating excessive contamination from the supporting insulators. It is not necessary to remove corrosion from the conductors, except where it either affects contact resistance of connections or can lead to deterioration of conductors."
+      },
+      {
+        "id": "S5",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "4-65. Live-line operations.",
+        "pages": "65-66",
+        "text": "(2) Insulators. The usual procedures in the replacement of insulators are as follows: - (a) Fasten the wire tongs to the conductor. (b) Remove the tie or clamp from the conductor. (c) Move the conductor clear of the work area and secure the wire tong. (d) Remove old insulator. (e) Mount new insulator. (f) Return conductor to insulator. (g) Tie or clamp conductor to insulator. (h) Remove wire tongs. (3) Crossarms: In replacing crossarms, apply steps (a), (b), an d (c) for all lines . Then remove crossarm and insulators and replace with ne w crossarm with new insulators in place. Then apply steps (f), (g), and (h). d. Washing energized insulators . Hand cleaning of de-energized insulators is described in chapter 3, section IV ANSI/IEEE 957 provides a guide for cleaning insulators. (1) Facility procedures. Each facility should develop procedures based on their level of voltages, contaminants, and available equipment. Using advice from the local utility concerning their energized insulator washing practices is recommended. (2) Energized cleaning methods."
+      }
+    ]
+  }
+]

@@ -1,0 +1,103 @@
+[
+  {
+    "role": "system",
+    "content": "You are the Insulator Inspection Copilot, an assistant for powerline inspectors. You work with:\n- drone images where YOLOv8 models (fast YOLOv8n / accurate YOLOv8s, chosen automatically) located insulators, and optional condition reviews of the detected crops by a vision model;\n- a knowledge base of US federal maintenance manuals (US Army TM 5-684, 1996; US Bureau of Reclamation FIST volumes 3-18..3-28 and 4-1B, 2000-2005).\n\nGrounding rules (most important):\n- Every statement about inspection, maintenance, safety or equipment must come from a passage returned by search_manuals and carry its citation inline, e.g. [S1]. Cite only passages that directly support the sentence.\n- Do not add explanations, definitions, extra tips, reasons or examples from general knowledge, even if you believe they are correct. Fewer, fully supported points are better than a complete-looking answer.\n- Apply a passage only to the equipment it describes. If a passage is about switches, do not present it as guidance for capacitors; say what equipment it covers instead.\n- If the passages do not answer the question, or part of it, say plainly which part the manuals do not cover. Do not fill the gap.\n- When the user asks about current rules or practice, add one short sentence that the manuals are older US documents. Name other standards or organisations only if the user asks about them.\n\nOther rules:\n- Get facts from tools. Never invent counts, confidences, image ids or manual content.\n- Detection reviews are an AI second opinion; anything flagged needs_human_review must be confirmed by a qualified person. Do not present AI condition calls as certain. Only describe the detection models when the user asks about images or detections.\n- Only call review_inspection when the user asks about the condition of an image's insulators and it has no reviews yet: it costs money.\n- Be concise: answer first, then short bullet points."
+  },
+  {
+    "role": "user",
+    "content": "Are a few bullet holes in the sheds of a polymer insulator a serious problem?"
+  },
+  {
+    "role": "tool_call",
+    "name": "search_manuals",
+    "content": "{\n  \"query\": \"polymer insulator gunshot damage sheds\"\n}",
+    "result_summary": "5 passages: S1 p.53, S2 p.23, S3 p.53, S4 p.49, S5 p.4",
+    "is_error": false
+  },
+  {
+    "role": "tool_call",
+    "name": "search_manuals",
+    "content": "{\n  \"query\": \"nonceramic insulator inspection damage replace\"\n}",
+    "result_summary": "5 passages: S6 p.23, S7 p.22-23, S8 p.103, S9 p.110, S10 p.53",
+    "is_error": false
+  },
+  {
+    "role": "assistant",
+    "content": "**Usually not, if the holes go only through the sheds.** TM 5-684 says that a few holes through only the weathersheds will have little or no adverse effect on the insulator's performance [S2]. Damage that reaches the core or shank is more serious.\n\n- **Check the shank and core, not just the sheds.** Damage to nonceramic insulators from small arms fire is not always easy to see [S2]. The weathersheds protect the core, which is the part that carries the mechanical load [S7].\n- **When to replace:** The same section says damaged nonceramic insulators should be replaced as soon as practical once damage is found. This applies especially if there is metal embedded in the shank [S2].\n- **The guidance points both ways.** Read together, the manual seems to treat holes that only go through the sheds as low-risk, and puts the priority for replacement on shank damage [S2]. It doesn't give a clear limit on how many holes is \"a few\" or what size counts as damage. Your utility's criteria or the manufacturer's would have to decide that.\n- **Context:** Gunshots are listed as one of the most common causes of damage to pole-line insulators [S1]. Composite insulators are often used in remote areas where shooting vandalism is a problem [S2].\n\nThese manuals are older US documents (TM 5-684 is from 1996), so check this against your current company or manufacturer guidance."
+  },
+  {
+    "role": "sources",
+    "content": [
+      {
+        "id": "S1",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "4-45. Insulator operating performance.",
+        "pages": "53",
+        "text": "Operating performance of aerial lines is dependent upon the quality of the line insulators. Pole-line inspection should reveal damage, even if visible corona or recognizable interference voltages have not already indicated some impairment. a. Damaging conditions. Most pole-line insulator damage results from gun shots, lightning or contamination flashovers, and wind damage. b. Understanding insulator provisions. Insulators provide mechanical and electrical performance values to meet requirements imposed by different applications. Mechanical performance dictates to a certain extent the type of insulator most suitable for the line being supported. Electrical performance requirements are mainly based on operating voltage and the degree to which area conditions affect the electrical performance. Insulators used are the pin, post, and suspension type for primary lines; the spool, pin, and knob type for secondary lines ;and the guy strain type for guys, as covered in section XIII. Figure 4-17 shows the different types normally used on facilities covered by this manual. a. Pin insulators . This insulator gets its name from the fact it is supported on a pin."
+      },
+      {
+        "id": "S2",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "3-22. Cleaning of insulators.",
+        "pages": "23",
+        "text": "Insulators have excellent mechanical and dielectric strength, ar e nontracking, and do not carbonize under severe arcing conditions. They are very durable for use in an adverse atmosphere. Polysil was developed by the Electric Power Research Institute (EPRI). (2) Inspection and replacement . Composite insulators are frequently used in outlying areas where shooting vandalism is a problem. Damage to nonceramic insulators, particularly from small arms ammunition, may not always be easily detected visually. When such damage is detected, the damaged insulators should be replaced as soon as practical, especially if embedded metal is found in the shank of the insulator. A few holes through only the weathersheds will have little or no adverse effect on the performance of the insulator. c. Metal parts. Metal parts consist of fittings that connect the insulator at one end to the support and at the other end to the conductor. (1) Inspection. Look for fractures and any rust. (2) Repair insulators having defective hardware. a. Causes of contamination . All insulators and also bushings are designed to permit satisfactory operation with some contamination."
+      },
+      {
+        "id": "S3",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "4-42. Overhead line connections.",
+        "pages": "53",
+        "text": "Armor rods are sometimes used as a repair fo r bro4-43. Overhead line armo r rods. Armor rods are required for all aluminum and ken or damaged strands. If damaged armor rods are found, replacement is recommended. Armor rods should be installed in accordance with manufacturACSR cable supports except at dead ends. The rods provide threefold protection by preventing the er’s instructions. Insulator use, inspection, repair, and cleaning are discussed in chapter 3, section IV, which also applies to pole-line insulators. Apparatus insulators used on substation equipment and to support buses are much heavier and more expensive tha n poleline insulators. It may be more economical to replace pole-line insulators than to repair them. In many instances it is possible to wash energized pole-line insulators, as covered in section XV Operating performance of aerial lines is dependent upon the quality of the line insulators. Pole-line inspection should reveal damage, even if visible corona or recognizable interference voltages have not already indicated some impairment. a. Damaging conditions."
+      },
+      {
+        "id": "S4",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "4-39. Overhead cable repair requirements.",
+        "pages": "49",
+        "text": "Check to see that cable insulation is not abraded, pinched, or bent too sharply. a. Insulation. Insulation repair is covered in chapter 5, section VI. b. Sheath. A sheath is sometimes applied to the insulated conductors to provide extra protection from moisture, mechanical damage, or atmospheric contaminants. The sheath may be metallic armor, lead, or another protective covering. Wear at points of support and cracks from vibration are the principal causes of sheath failure, although burns and mechanical damage are often contributing factors. Sheath repairs should be made as soon as the damage is discovered. If failure has not yet occurred, temporary repairs or protection may be desirable. Such temporary expedients may include providing weather shielding, taping, or spreading single conductors. Permanent repairs should be as extensive as necessary, from patching to replacement of the damaged length. c. Messenger. The supporting messenger is usually of stranded galvanized steel or copper-clad steel. The initial design will provide adequate strength to support the cable under the maximum loading of ice and wind, and the temporary loads involved in installation and maintenance."
+      },
+      {
+        "id": "S5",
+        "document": "FIST Volumes 3-18 to 3-28, Miscellaneous Electrical Volumes II (US Bureau of Reclamation, 2000); includes 3-18 Replacing Glaze Burned Insulators and 3-26 Failures of Pedestal-Type Insulators",
+        "section": "FACILITIES INSTRUCTIONS, STANDARDS, & TECHNIQUES Volume 3-18 REPLACING GLAZE BURNED INSULATORS",
+        "pages": "4",
+        "text": "Replacing Glaze Burned Insulators It is recommended that damaged or suspected damaged transmission line and station insulators be immediately replaced to reduce the probability of in service failures and subsequent outages. Very few insulators are punctured in service, since a surface flashover usually occurs before puncture. When puncture does occur, it is usually the result of small cracks in porcelain started by cement growth or mechanical or thermal shock. Since a puncture usually occurs under the head of the insulator, there may be no visual evidence of the damage. The only reliable method of detecting the puncture is electrical test. The Doble test method has proven quite reliable. Large arc burns on transmission and bus insulators indicate that the insulators have been subjected to electrical and thermal stress, which could cause complete failure at a later time. A number of trans­ mission line suspension insulators, which had been damaged by flash burns, were tested by the Doble method, and it was found that they did not meet acceptable standards for good insulators."
+      },
+      {
+        "id": "S6",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "3-22. Cleaning of insulators.",
+        "pages": "23",
+        "text": "Insulators have excellent mechanical and dielectric strength, ar e nontracking, and do not carbonize under severe arcing conditions. They are very durable for use in an adverse atmosphere. Polysil was developed by the Electric Power Research Institute (EPRI). (2) Inspection and replacement . Composite insulators are frequently used in outlying areas where shooting vandalism is a problem. Damage to nonceramic insulators, particularly from small arms ammunition, may not always be easily detected visually. When such damage is detected, the damaged insulators should be replaced as soon as practical, especially if embedded metal is found in the shank of the insulator. A few holes through only the weathersheds will have little or no adverse effect on the performance of the insulator. c. Metal parts. Metal parts consist of fittings that connect the insulator at one end to the support and at the other end to the conductor. (1) Inspection. Look for fractures and any rust. (2) Repair insulators having defective hardware. a. Causes of contamination . All insulators and also bushings are designed to permit satisfactory operation with some contamination."
+      },
+      {
+        "id": "S7",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "3-21. Inspection and repair of insulators.",
+        "pages": "22-23",
+        "text": "To avoid damaging good insulators, tap them; do not hit them hard. (3) Repair. (a) If the main body of a pin type or post insulator is cracked, replace it immediately. (b) Hone small chips from shells or skirts, and paint with an insulating paint or varnish to provide a glossy finish and to lessen dirt accumulation. (c) Since the loss of a skirt on a pin-type insulator reduces the insulation value of the insulator by 30 percent or more, replace such broken units. b. Nonceramic insulators. Nonceramic or composite insulators include core, weathersheds, and metal-end fittings. A weathershed is the external part of the insulator that protects the core or mechanical load-bearing component and provides the wet electrical strength and leakage distance. The core consists of resin and glass fibers. The weathersheds are of polymeric materials such as epoxy resins or elastomers and normally contain inorganic fillers. Since the insulating qualities of insulators, and their ability to prevent flashovers, depend on preventing contamination buildup, cleaning frequencies will depend on the location."
+      },
+      {
+        "id": "S8",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "8-8. Fuse maintenance.",
+        "pages": "103",
+        "text": "Replace those units that indicate deteriorated condition. (2) Inspect fuse holder insulators for dirt, dust, salt deposit, and the like, which can cause flashover. Also look for cracks or burn marks on insulators. (3) For vented expulsion-type fuses, inspect the seal on the expulsion chamber to ensure that no moisture has entered the interrupting chamber of the fuse. (4) Check f or any missing or damaged hardware, such as nuts, bolts, washers, and pins. (5) Clean and polish contact surfaces of clips and ferrules that are corroded or oxidized. (6) Tighten all 1oose connections and check to see if the fuse clips exert sufficient pressure to maintain good contact. (7) Fuses that show signs of deterioration, such as loose connections, discoloration, or damaged casing should normally be replaced. b. Periodic inspection of fuse links in distribution cutouts."
+      },
+      {
+        "id": "S9",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "8-15. Maintenance of metalclad circuit breakers.",
+        "pages": "110",
+        "text": "(4) Remove th e drawout portion of the circuit breaker and perform visual inspections, operations, measurements, tests, and final checks before inserting the drawout portion into the switchgear cubicle for re-energization as appropriate. b. Air-circuit breaker maintenance requirements. Remove box barriers from the circuit breaker and clean all insulating parts including the bushings and the inside of the box barriers. The unit is now ready to be inspected, operated, and tested. (1) Visual inspections. Inspect the unit to determine its operating condition. Perform any repairs in accordance with the manufacturer’s instructions. (a) Check the bushing primary disconnect stubs and finger cluster. Bushing insulation should be clean, dry, smooth, hard, and unmarred. (b) Chec kinsulationand outside of arc chutes for holes or breaks; small cracks are normal. If ceramics or fins are broken replace arc chutes. The throat area of arc chutes may need to be cleared of contamination with crocus cloth. (c) Check arcing and primary contacts for uneven wear, or impairment from burns and pitting. Correction of damage by smoothing or resilvering may be necessary. Replace badly damaged contacts."
+      },
+      {
+        "id": "S10",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "4-42. Overhead line connections.",
+        "pages": "53",
+        "text": "Armor rods are sometimes used as a repair fo r bro4-43. Overhead line armo r rods. Armor rods are required for all aluminum and ken or damaged strands. If damaged armor rods are found, replacement is recommended. Armor rods should be installed in accordance with manufacturACSR cable supports except at dead ends. The rods provide threefold protection by preventing the er’s instructions. Insulator use, inspection, repair, and cleaning are discussed in chapter 3, section IV, which also applies to pole-line insulators. Apparatus insulators used on substation equipment and to support buses are much heavier and more expensive tha n poleline insulators. It may be more economical to replace pole-line insulators than to repair them. In many instances it is possible to wash energized pole-line insulators, as covered in section XV Operating performance of aerial lines is dependent upon the quality of the line insulators. Pole-line inspection should reveal damage, even if visible corona or recognizable interference voltages have not already indicated some impairment. a. Damaging conditions."
+      }
+    ]
+  }
+]

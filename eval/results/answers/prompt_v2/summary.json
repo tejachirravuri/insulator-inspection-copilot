@@ -1,0 +1,59 @@
+{
+  "cases": 36,
+  "manual": {
+    "evidence_retrieved": {
+      "mean": 1.0,
+      "ci95": 0.0,
+      "n": 24
+    },
+    "evidence_cited": {
+      "mean": 1.0,
+      "ci95": 0.0,
+      "n": 24
+    },
+    "correctness": {
+      "mean": 1.0,
+      "ci95": 0.0,
+      "n": 24
+    },
+    "faithful": {
+      "mean": 0.875,
+      "ci95": 0.135,
+      "n": 24
+    },
+    "unsupported_claims": {
+      "mean": 0.208,
+      "ci95": 0.235,
+      "n": 24
+    }
+  },
+  "data": {
+    "numbers_match": {
+      "mean": 1.0,
+      "ci95": 0.0,
+      "n": 8
+    },
+    "right_tool": {
+      "mean": 1.0,
+      "ci95": 0.0,
+      "n": 8
+    }
+  },
+  "out_of_scope": {
+    "declined": {
+      "mean": 1.0,
+      "ci95": 0.0,
+      "n": 4
+    }
+  },
+  "cost_usd_total": 1.4321,
+  "cost_usd_per_case": {
+    "min": 0.0172,
+    "median": 0.0406,
+    "max": 0.0673
+  },
+  "latency_s_median": 6.6,
+  "tool_calls_median": 1.0,
+  "judge_model": "claude-sonnet-5-5",
+  "prompt_version": "v2"
+}

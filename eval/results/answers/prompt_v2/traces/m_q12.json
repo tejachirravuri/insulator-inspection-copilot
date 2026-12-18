@@ -1,0 +1,103 @@
+[
+  {
+    "role": "system",
+    "content": "You are the Insulator Inspection Copilot, an assistant for powerline inspectors. You work with:\n- drone images where YOLOv8 models (fast YOLOv8n / accurate YOLOv8s, chosen automatically) located insulators, and optional condition reviews of the detected crops by a vision model;\n- a knowledge base of US federal maintenance manuals (US Army TM 5-684, 1996; US Bureau of Reclamation FIST volumes 3-18..3-28 and 4-1B, 2000-2005).\n\nGrounding rules (most important):\n- Every statement about inspection, maintenance, safety or equipment must come from a passage returned by search_manuals and carry its citation inline, e.g. [S1]. Cite only passages that directly support the sentence.\n- Do not add explanations, definitions, extra tips, reasons or examples from general knowledge, even if you believe they are correct. Fewer, fully supported points are better than a complete-looking answer.\n- Apply a passage only to the equipment it describes. If a passage is about switches, do not present it as guidance for capacitors; say what equipment it covers instead.\n- If the passages do not answer the question, or part of it, say plainly which part the manuals do not cover. Do not fill the gap.\n- When the user asks about current rules or practice, add one short sentence that the manuals are older US documents. Name other standards or organisations only if the user asks about them.\n\nOther rules:\n- Get facts from tools. Never invent counts, confidences, image ids or manual content.\n- Detection reviews are an AI second opinion; anything flagged needs_human_review must be confirmed by a qualified person. Do not present AI condition calls as certain. Only describe the detection models when the user asks about images or detections.\n- Only call review_inspection when the user asks about the condition of an image's insulators and it has no reviews yet: it costs money.\n- Be concise: answer first, then short bullet points."
+  },
+  {
+    "role": "user",
+    "content": "Why would a utility pick polymer units for lines in remote rural regions?"
+  },
+  {
+    "role": "tool_call",
+    "name": "search_manuals",
+    "content": "{\n  \"query\": \"polymer insulators advantages\"\n}",
+    "result_summary": "5 passages: S1 p.23, S2 p.23, S3 p.22-23, S4 p.99, S5 p.28-29",
+    "is_error": false
+  },
+  {
+    "role": "tool_call",
+    "name": "search_manuals",
+    "content": "{\n  \"query\": \"nonceramic insulators vandalism gunshot remote lines\"\n}",
+    "result_summary": "5 passages: S6 p.23, S7 p.22-23, S8 p.23, S9 p.53, S10 p.53",
+    "is_error": false
+  },
+  {
+    "role": "assistant",
+    "content": "The manuals give one reason: shooting vandalism. Composite (nonceramic) insulators are \"frequently used in outlying areas where shooting vandalism is a problem\" [S6]. The manuals don't say directly why they hold up better than other types.\n\n**What the manuals say about these units:**\n- A few bullet holes through only the weathersheds \"will have little or no adverse effect on the performance of the insulator\" [S6].\n- Gunshot damage, especially from small arms, may be hard to see [S6].\n- If you find damage, replace the insulator as soon as practical, especially if there's metal embedded in the shank [S6].\n- One nonceramic type, Polysil, has excellent mechanical and dielectric strength, is nontracking, does not carbonize under severe arcing, and is very durable in an adverse atmosphere [S8]. That passage covers only Polysil, not every polymer insulator.\n\n**The trade-offs:**\n- Nonceramic insulators break down over time as their surface decomposes, though proper cleaning helps them last longer [S8].\n\n**What the manuals don't cover:**\n- Weight, cost, ease of installation, or how often remote lines need maintenance as reasons for choosing polymer units.\n\nThe source here is a US Army manual from 1996, so current utility practice may be different."
+  },
+  {
+    "role": "sources",
+    "content": [
+      {
+        "id": "S1",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "3-22. Cleaning of insulators.",
+        "pages": "23",
+        "text": "Insulators have excellent mechanical and dielectric strength, ar e nontracking, and do not carbonize under severe arcing conditions. They are very durable for use in an adverse atmosphere. Polysil was developed by the Electric Power Research Institute (EPRI). (2) Inspection and replacement . Composite insulators are frequently used in outlying areas where shooting vandalism is a problem. Damage to nonceramic insulators, particularly from small arms ammunition, may not always be easily detected visually. When such damage is detected, the damaged insulators should be replaced as soon as practical, especially if embedded metal is found in the shank of the insulator. A few holes through only the weathersheds will have little or no adverse effect on the performance of the insulator. c. Metal parts. Metal parts consist of fittings that connect the insulator at one end to the support and at the other end to the conductor. (1) Inspection. Look for fractures and any rust. (2) Repair insulators having defective hardware. a. Causes of contamination . All insulators and also bushings are designed to permit satisfactory operation with some contamination."
+      },
+      {
+        "id": "S2",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "3-22. Cleaning of insulators.",
+        "pages": "23",
+        "text": "Since the insulating qualities of insulators, and their ability to prevent flashovers, depend on preventing contamination buildup, cleaning frequencies will depend on the location. Ceramic insulators must maintain their glass-like glaze and care must be taken in cleaning to prevent this smooth surface from being scratched or dulled. Nonceramic insulators will deteriorate with time as the surface decomposes, although proper cleaning will help to extend their service life. For convenience, safety and thoroughness, insulators should be cleaned while out of service. (1) Construction. (a) Fiberglass . Fiberglass insulators are manufactured with rods of fiberglass treated with epoxy resins. Rubber-like compounds are applied to the rods to fabricate suspension, dead-end, and post-type insulators. (b) Polysil. Polysil insulators are formed by using various sizes of silica bound together chemically with a resin into a compound which is approximately 90 percent silica. Insulators have excellent mechanical and dielectric strength, ar e nontracking, and do not carbonize under severe arcing conditions. They are very durable for use in an adverse atmosphere. Polysil was developed by the Electric Power Research Institute (EPRI)."
+      },
+      {
+        "id": "S3",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "3-21. Inspection and repair of insulators.",
+        "pages": "22-23",
+        "text": "To avoid damaging good insulators, tap them; do not hit them hard. (3) Repair. (a) If the main body of a pin type or post insulator is cracked, replace it immediately. (b) Hone small chips from shells or skirts, and paint with an insulating paint or varnish to provide a glossy finish and to lessen dirt accumulation. (c) Since the loss of a skirt on a pin-type insulator reduces the insulation value of the insulator by 30 percent or more, replace such broken units. b. Nonceramic insulators. Nonceramic or composite insulators include core, weathersheds, and metal-end fittings. A weathershed is the external part of the insulator that protects the core or mechanical load-bearing component and provides the wet electrical strength and leakage distance. The core consists of resin and glass fibers. The weathersheds are of polymeric materials such as epoxy resins or elastomers and normally contain inorganic fillers. Since the insulating qualities of insulators, and their ability to prevent flashovers, depend on preventing contamination buildup, cleaning frequencies will depend on the location."
+      },
+      {
+        "id": "S4",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "7-7. Solid (winding) insulation tests.",
+        "pages": "99",
+        "text": "Good insulation will exhibit a gradually rising leakage current with an increase in test voltage. If the leakage current increases rapidly, the test should be halted because a breakdown of the insulation is indicated. The insulating liquids used in liquid-immersed transformers not only provide insulation, but serve to transfer heat from the windings. The liquid must be kept free of contaminants and moisture, just as the air insulation of dry-type transformers must be kept clean and dry; otherwise, the medium’s insulating ability is reduced. - a. Types of liquid. The insulation liquids used by most facilities will be mineral oil, in oil-insulated transformers, and fire-resistant petroleum (RTemp) or silicone fluids in less-flammable liquid-insulated transformers. Askarel or PCB units should have been removed, or be in the process of being removed, from most installations. Tetrachloroethylene (Wecosol) fluid used in nonflammable fluidinsulated transformers, can evaporate to produce toxic fluids and its use should not be an allowable option in facility design manuals/specifications. b. Air and moisture are the major enemies of insulating liquids ."
+      },
+      {
+        "id": "S5",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "3-34. Bushing power factor tests.",
+        "pages": "28-29",
+        "text": "A low power factor (1 percent or less) is an indication of good insulation. Because of differences in materials, a single power factor test is of little value. However, a series of power factor tests allows the results to be compared, and a trend can be established. Increasing power factors indicate deteriorating insulation and corrective measures should be taken. Power factor testing is recommended for bushings rated over 15 kilovolts and for all bushings, regardless of voltage rating, in substations rated over 5,000 kilovoltamperes. a. Schedule. Bushings should be power-factor tested at the time of installation and at intervals as given in table 7-l for transformers. Spare bushings should be -power-factor tested when received from the factory, and at approximately 2-year intervals - thereafter. For convenience, it is well to schedule such tests to correspond to those applied to other equipment at a given location. In this way, the test equipment and personnel may be used to the best advantage. b. Equipment ."
+      },
+      {
+        "id": "S6",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "3-22. Cleaning of insulators.",
+        "pages": "23",
+        "text": "Insulators have excellent mechanical and dielectric strength, ar e nontracking, and do not carbonize under severe arcing conditions. They are very durable for use in an adverse atmosphere. Polysil was developed by the Electric Power Research Institute (EPRI). (2) Inspection and replacement . Composite insulators are frequently used in outlying areas where shooting vandalism is a problem. Damage to nonceramic insulators, particularly from small arms ammunition, may not always be easily detected visually. When such damage is detected, the damaged insulators should be replaced as soon as practical, especially if embedded metal is found in the shank of the insulator. A few holes through only the weathersheds will have little or no adverse effect on the performance of the insulator. c. Metal parts. Metal parts consist of fittings that connect the insulator at one end to the support and at the other end to the conductor. (1) Inspection. Look for fractures and any rust. (2) Repair insulators having defective hardware. a. Causes of contamination . All insulators and also bushings are designed to permit satisfactory operation with some contamination."
+      },
+      {
+        "id": "S7",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "3-21. Inspection and repair of insulators.",
+        "pages": "22-23",
+        "text": "To avoid damaging good insulators, tap them; do not hit them hard. (3) Repair. (a) If the main body of a pin type or post insulator is cracked, replace it immediately. (b) Hone small chips from shells or skirts, and paint with an insulating paint or varnish to provide a glossy finish and to lessen dirt accumulation. (c) Since the loss of a skirt on a pin-type insulator reduces the insulation value of the insulator by 30 percent or more, replace such broken units. b. Nonceramic insulators. Nonceramic or composite insulators include core, weathersheds, and metal-end fittings. A weathershed is the external part of the insulator that protects the core or mechanical load-bearing component and provides the wet electrical strength and leakage distance. The core consists of resin and glass fibers. The weathersheds are of polymeric materials such as epoxy resins or elastomers and normally contain inorganic fillers. Since the insulating qualities of insulators, and their ability to prevent flashovers, depend on preventing contamination buildup, cleaning frequencies will depend on the location."
+      },
+      {
+        "id": "S8",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "3-22. Cleaning of insulators.",
+        "pages": "23",
+        "text": "Since the insulating qualities of insulators, and their ability to prevent flashovers, depend on preventing contamination buildup, cleaning frequencies will depend on the location. Ceramic insulators must maintain their glass-like glaze and care must be taken in cleaning to prevent this smooth surface from being scratched or dulled. Nonceramic insulators will deteriorate with time as the surface decomposes, although proper cleaning will help to extend their service life. For convenience, safety and thoroughness, insulators should be cleaned while out of service. (1) Construction. (a) Fiberglass . Fiberglass insulators are manufactured with rods of fiberglass treated with epoxy resins. Rubber-like compounds are applied to the rods to fabricate suspension, dead-end, and post-type insulators. (b) Polysil. Polysil insulators are formed by using various sizes of silica bound together chemically with a resin into a compound which is approximately 90 percent silica. Insulators have excellent mechanical and dielectric strength, ar e nontracking, and do not carbonize under severe arcing conditions. They are very durable for use in an adverse atmosphere. Polysil was developed by the Electric Power Research Institute (EPRI)."
+      },
+      {
+        "id": "S9",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "4-46. Types of pole-line insulators.",
+        "pages": "53",
+        "text": "Line posts are stronger, more resistant to vandalism, and inherently mor e radiointerference free than pin insulators. Post insulators can be provided with clamp tops or tie tops. Tie tops cannot be used for angles of more than 15 degrees. For some mountings and loadings they can only be used for angles up to 2 degrees. Tie tops are less expensive, but clamp tops eliminate both tie wire material and labor costs, resulting in an easier installation. -- c. Suspension insulators . Suspension insulators (dead-end bells) are used for primary lines, where pin or post insulators do not provide the required strength. They may also be referred to as strain insulators where lines are dead-ended at corners, where there are sharp curves or extra long spans, and at other places where a pull must be carried as well as insulation provided. d. Spool insulators. Spool insulators are used on secondary racks or clevises, as required to support secondary cables, and require tie wires."
+      },
+      {
+        "id": "S10",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "4-46. Types of pole-line insulators.",
+        "pages": "53",
+        "text": "Figure 4-17 shows the different types normally used on facilities covered by this manual. a. Pin insulators . This insulator gets its name from the fact it is supported on a pin. The pin is usually attached to a wood crossarm. Steel pins should always be used, as wood pins deteriorate rapidly from the leakage currents through the insulator. Where crossarm construction is being phased out, pin insulators are used less often on primary lines. They are available for secondary lines, but should only be used if the secondary line is mounted on crossarm construction. Conductors are fastened to pin insulators with wire ties. b. Post insulators . Armless construction using post insulators is the preferable construction if practicable, as it is clean-looking and requires less space. Post insulators can also be used o n crossarm construction. Line posts are stronger, more resistant to vandalism, and inherently mor e radiointerference free than pin insulators. Post insulators can be provided with clamp tops or tie tops. Tie tops cannot be used for angles of more than 15 degrees."
+      }
+    ]
+  }
+]

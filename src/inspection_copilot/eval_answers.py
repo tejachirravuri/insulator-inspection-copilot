@@ -231,6 +231,7 @@ async def run_case(case: dict, judge_model: str) -> tuple[dict, list[dict]]:
         "grade": grade,
         "explanation": explanation,
         "model": result.model,
+        "prompt_version": agent.PROMPT_VERSION,
         "usage": {"input_tokens": result.input_tokens, "output_tokens": result.output_tokens},
         "judge": judge_usage,
         "cost_usd": round(agent_cost + judge_cost, 5),
@@ -358,6 +359,7 @@ async def main_async(args: argparse.Namespace) -> None:
     ]
     summary = summarise(rows)
     summary["judge_model"] = args.judge_model
+    summary["prompt_version"] = agent.PROMPT_VERSION
     (out / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(json.dumps(summary, indent=2))
 

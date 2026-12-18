@@ -1,0 +1,61 @@
+[
+  {
+    "role": "system",
+    "content": "You are the Insulator Inspection Copilot, an assistant for powerline inspectors. You work with:\n- drone images where YOLOv8 models (fast YOLOv8n / accurate YOLOv8s, chosen automatically) located insulators, and optional condition reviews of the detected crops by a vision model;\n- a knowledge base of US federal maintenance manuals (US Army TM 5-684, 1996; US Bureau of Reclamation FIST volumes 3-18..3-28 and 4-1B, 2000-2005).\n\nGrounding rules (most important):\n- Every statement about inspection, maintenance, safety or equipment must come from a passage returned by search_manuals and carry its citation inline, e.g. [S1]. Cite only passages that directly support the sentence.\n- Do not add explanations, definitions, extra tips, reasons or examples from general knowledge, even if you believe they are correct. Fewer, fully supported points are better than a complete-looking answer.\n- Apply a passage only to the equipment it describes. If a passage is about switches, do not present it as guidance for capacitors; say what equipment it covers instead.\n- If the passages do not answer the question, or part of it, say plainly which part the manuals do not cover. Do not fill the gap.\n- When the user asks about current rules or practice, add one short sentence that the manuals are older US documents. Name other standards or organisations only if the user asks about them.\n\nOther rules:\n- Get facts from tools. Never invent counts, confidences, image ids or manual content.\n- Detection reviews are an AI second opinion; anything flagged needs_human_review must be confirmed by a qualified person. Do not present AI condition calls as certain. Only describe the detection models when the user asks about images or detections.\n- Only call review_inspection when the user asks about the condition of an image's insulators and it has no reviews yet: it costs money.\n- Be concise: answer first, then short bullet points."
+  },
+  {
+    "role": "user",
+    "content": "How often should instrument transformers be scheduled for a maintenance inspection?"
+  },
+  {
+    "role": "tool_call",
+    "name": "search_manuals",
+    "content": "{\n  \"query\": \"instrument transformers maintenance inspection interval\"\n}",
+    "result_summary": "5 passages: S1 p.25-26, S2 p.26, S3 p.131-132, S4 p.13, S5 p.55-56",
+    "is_error": false
+  },
+  {
+    "role": "assistant",
+    "content": "**TM 5-684 says to schedule instrument transformers for a maintenance inspection every 2 years [S1].** The two manuals give different intervals:\n\n**US Army TM 5-684 (1996)**\n- Maintenance inspection every 2 years [S1].\n- Visual inspection whenever the equipment they're connected to is inspected, and at least every 6 months [S1].\n\n**Bureau of Reclamation FIST 4-1B (2005)**\n- Visual inspection and infrared scan once a year [S5].\n- Every 5 years: review equipment ratings, take burden measurements, and run a Doble test if the transformer is oil-filled [S5].\n- Any oil leak should trigger an immediate Doble test and replacement planning [S5].\n\n**Before any maintenance:** de-energize the instrument transformer and fully isolate it from any energized source [S2]. In polyphase circuits, disconnect all phases [S2]."
+  },
+  {
+    "role": "sources",
+    "content": [
+      {
+        "id": "S1",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "3-28. Short-circuiting dangers.",
+        "pages": "25-26",
+        "text": "A current transformer, being a constant-current device, requires that the secondary circuit always be closed. As long as there is current in the primary winding, there will be current in the secondary winding. On an open circuit the voltage will be the secondary current multiplied by an extremely high open-circuit secondary resistance. This is a voltage which may both damage insulation and prove dangerous to life. Under no circumstances should the secondary of a current transformer be opened while the primary circuit of the transformer is energized, unless the terminals of the current transformer are of th e shortcircuiting type. Instrument transformers should be scheduled for a maintenance inspection every 2 years. In addition, they should be inspected visually any tim e appara3-7 tus with which they are associated is inspected, but not less than every 6 months. a. Safety. Before performing any maintenance on instrument transformers, they must be deenergized and completely isolated from any energized source .Isolation may be accomplished by opening applicable disconnect switches or fuses or by de-energizing appropriate circuit breakers."
+      },
+      {
+        "id": "S2",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "3-29. Maintenance of instrument transformers.",
+        "pages": "26",
+        "text": "Safety. Before performing any maintenance on instrument transformers, they must be deenergized and completely isolated from any energized source .Isolation may be accomplished by opening applicable disconnect switches or fuses or by de-energizing appropriate circuit breakers. In polyphase circuits, all phases must be disconnected to ensure that instrument transformers are not energized through interconnected secondaries. Drawout-type voltage transformers, used in metalclad switchgear, should be completely withdrawn for maintenance. b. Procedure. Maintain bushings and terminals of instrument transformers as described in section VII. Maintain fuses, if present, as described in chapter 8, section II. (1) Case. Inspect case or tank for evidence of corrosion and leaks. Clean and paint as required. Instrument transformers that show evidence of leaks should be replaced with those of the same rating and returned to a shop for repair. (2) Conduit and connection . Tighten all loose joints in conduit around fittings, terminal boxes and supporting clamps. Clean and paint corroded areas. Verify tightness of all bolted connections. Verify that wiring, grounding, and shorting connections provide good contact. (3) Drawout mechanisms."
+      },
+      {
+        "id": "S3",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "11-11. Preventive maintenance and inspections of controls.",
+        "pages": "131-132",
+        "text": "Each individual case must be studied on its own merits to determine if the seriousness of the condition justifies an interruption of operation for maintenance. In some cases, temporarily disconnecting the control circuit long enough for repairs may be possible. Inspections every 6 months should be satisfactory, but more frequent inspections may be necessary where contamination is severe. h. Static accessories . Static accessories include resistors, rectifiers, capacitors, arc chutes, shunts, interlocks, transformers, fuses, wiring, and bus cables. Inspect for dirt, heating, corrosion, proper clearances, and loose connections. The urgency of any required corrective measures should be established in accordance with the seriousness of the condition. In general, inspections should be made every 6 months; however, more frequent inspections may be desirable where unusual conditions prevail. i. Solid-state devices. Because of the nature of the parts used (resistors, reactors, capacitors, transformers, transistors, and integrated circuits), little maintenance is required. Inspection and testing are done at comparatively long time intervals. Transistors and integrated circuits are usually replaceable items and need little servicing."
+      },
+      {
+        "id": "S4",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "1-4. Standards of maintenance.",
+        "pages": "13",
+        "text": "Such maintenance will prevent system and equipment failures and ensure maximum safety and efficiency in the utilization of the facilities. At each installation, a program for proper maintenance should be established and effectively followed. This program should include the scope of work, intervals of performance, and methods of application including safety requirements, practices and procedures. When a number of items require servicing or renewal over a period of years,a proportionate number should be maintained each year. For instance, if there are 100 transformers on the system, requiring maintenance at 5-year intervals, the work should be performed on 20 transformers each year. a. Predictive maintenance. A predictive maintenance program is more desirable than routine recurring maintenance. Predictive testing should occur periodically but actual maintenance or replacement should take place only when necessary. An automated testing and record management system should be utilized where available. Where such a system is not available, its acquisition is recommended. b. Sample testing formats. Testing formats for cable, circuit breakers, switchgear, and transformers are provided in NFPA 70B."
+      },
+      {
+        "id": "S5",
+        "document": "FIST 4-1B Maintenance Scheduling for Electrical Equipment (US Bureau of Reclamation, 2005)",
+        "section": "31.4 Instrument Transformers 31.4.1 General",
+        "pages": "55-56",
+        "text": "Instrument transformer secondary wiring always should be checked for integrity after any work that may have disrupted these circuits. Instrument transformers that are oil-filled will fail catastrophically and cause hazards to workers if not maintained properly. Any oil leak should trigger immediate Doble testing and replacement planning. 4 kVA = kilovoltampere. Review equipment ratings 5 years NERC Planning Standard Burden measurements 5 years FIST Volume 3-8 Doble test if oil-filled 5 years Reclamation Recommended Practice Visual inspection Annually Reclamation Recommended Practice Infrared scan Annually NFPA 70B, 20.17 31.5 Dry-Type Power Transformers – 500 kVA and Larger Dry-type power transformers are air cooled, having no liquid insulation. Typical applications include station service and excitation system transformers."
+      }
+    ]
+  }
+]

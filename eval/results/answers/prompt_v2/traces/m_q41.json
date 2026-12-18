@@ -1,0 +1,61 @@
+[
+  {
+    "role": "system",
+    "content": "You are the Insulator Inspection Copilot, an assistant for powerline inspectors. You work with:\n- drone images where YOLOv8 models (fast YOLOv8n / accurate YOLOv8s, chosen automatically) located insulators, and optional condition reviews of the detected crops by a vision model;\n- a knowledge base of US federal maintenance manuals (US Army TM 5-684, 1996; US Bureau of Reclamation FIST volumes 3-18..3-28 and 4-1B, 2000-2005).\n\nGrounding rules (most important):\n- Every statement about inspection, maintenance, safety or equipment must come from a passage returned by search_manuals and carry its citation inline, e.g. [S1]. Cite only passages that directly support the sentence.\n- Do not add explanations, definitions, extra tips, reasons or examples from general knowledge, even if you believe they are correct. Fewer, fully supported points are better than a complete-looking answer.\n- Apply a passage only to the equipment it describes. If a passage is about switches, do not present it as guidance for capacitors; say what equipment it covers instead.\n- If the passages do not answer the question, or part of it, say plainly which part the manuals do not cover. Do not fill the gap.\n- When the user asks about current rules or practice, add one short sentence that the manuals are older US documents. Name other standards or organisations only if the user asks about them.\n\nOther rules:\n- Get facts from tools. Never invent counts, confidences, image ids or manual content.\n- Detection reviews are an AI second opinion; anything flagged needs_human_review must be confirmed by a qualified person. Do not present AI condition calls as certain. Only describe the detection models when the user asks about images or detections.\n- Only call review_inspection when the user asks about the condition of an image's insulators and it has no reviews yet: it costs money.\n- Be concise: answer first, then short bullet points."
+  },
+  {
+    "role": "user",
+    "content": "How often should hot sticks be electrically tested?"
+  },
+  {
+    "role": "tool_call",
+    "name": "search_manuals",
+    "content": "{\n  \"query\": \"hot stick electrical testing interval\"\n}",
+    "result_summary": "5 passages: S1 p.80-81, S2 p.47-48, S3 p.10, S4 p.180, S5 p.66",
+    "is_error": false
+  },
+  {
+    "role": "assistant",
+    "content": "According to the Bureau of Reclamation maintenance schedule, hot sticks should be **electrically tested every 2 years and inspected before each use** [S2].\n\n- **Schedule entry:** \"Hot stick cleaning, inspection, and electrical test\" is listed as \"Inspect before each use; test every 2 years.\" The references given are OSHA 1910.269J(iii) and IEEE Std. 978 [S2].\n- **Equipment ratings:** For hot line tools, the same table says to review equipment ratings every 5 years [S2].\n- **Switch operating hot sticks:** Keep them in good condition and in a dry place. Inspect them for damage and deterioration, throw away any that look suspect, and test them as required in FIST Volume 4-1B, section 25, \"Personal Protective Equipment\" [S1].\n\nThis comes from FIST 4-1B (2005), an older US document. Check the current version of the referenced standards for today's requirements."
+  },
+  {
+    "role": "sources",
+    "content": [
+      {
+        "id": "S1",
+        "document": "FIST 4-1B Maintenance Scheduling for Electrical Equipment (US Bureau of Reclamation, 2005)",
+        "section": "Appendix C DISCONNECT SWITCH PREVENTIVE MAINTENANCE",
+        "pages": "80-81",
+        "text": "Door and other interlocks Functional test for proper sequence. Switch disconnect studs and finger clusters (if drawout type) Lubricate unless manufacturer’s instruction says not. Cable terminations and connections Clean and inspect for surface tracking; check connections for correct tightness. Meters Check calibration. Fuse clips and fuses Check clips for adequate spring pressure and proper fuse rating. Grounding Check base and operating handle ground connections; see that ground cable is not broken. Potential, current, and control transformers Evaluate and make necessary repairs. Switch operating hot sticks See that switch operating hot sticks are in good condition and are kept in a dry place; inspect hot sticks for damage and deterioration; discard suspect switch operating hot sticks; test hot sticks per requirements under FIST Volume 4-1B, section 25, “Personal Protective Equipment.” References FIST Volume 3-18, Replacing Glaze Burned Insulators"
+      },
+      {
+        "id": "S2",
+        "document": "FIST 4-1B Maintenance Scheduling for Electrical Equipment (US Bureau of Reclamation, 2005)",
+        "section": "23.2 Maintenance Schedule for Ground Connections in",
+        "pages": "47-48",
+        "text": "26 24. Motors (< 500 hp) Motors of this type drive pumps, valves, gates, and fans. They are usually induction motors and are generally less than 500 hp but may be somewhat larger. Critical motors should routinely be tested. Insulation resistance (Megger®) Annually FIST Volume 3-4, 2.2 Infrared scan Annually NFPA 70B, 20-17.5 Personal protective equipment is used by maintenance workers to provide protection from hazardous electrical energy. Integrity of this equipment is paramount, so maintenance should be scheduled and accomplished similar to equipment maintenance. Hot Line Tools Review equipment ratings 5 years NERC Planning Standard FAC-009-1 Safety ground - visual inspection Annually and before each use NFPA 70E, 130.7 FIST Volume 5-1 Safety ground - millivolt drop test Annually FIST Volume 5-1 Hot stick cleaning, inspection, and electrical test Inspect before each use; test every 2 years OSHA 1910.269J(iii) IEEE Std. 978 Gloves, sleeves, blankets tests Annually Manufacturer’s instruction manuals NFPA 70E, 130.7 IEEE 978"
+      },
+      {
+        "id": "S3",
+        "document": "FIST Volumes 3-18 to 3-28, Miscellaneous Electrical Volumes II (US Bureau of Reclamation, 2000); includes 3-18 Replacing Glaze Burned Insulators and 3-26 Failures of Pedestal-Type Insulators",
+        "section": "ELECTRIC UTILITY METHODS REPORT",
+        "pages": "10",
+        "text": "In most cases three terminals of the wye-connected winding must be tied together to gel sufficient meter deflection. Use of a hot stick, rather than a knife switch or similar low-voltage device, is recommended to make anti break the circuit because considerable voltage and a rather long arc are generated when the circuit is broken. With careful attention It/ making the lest connections, it is possible also Itl check the line and polarizing circuits separately if the circuit from the transformer to the OCB, as shown, cannot be completed conveniently. Correctness of connections for current polarized directional ground relays may be checked easily with a low-voltage, dc-test method devised al Kansas gas & Electric Co. It replaces the procedure of carefully tracing wires and connecting the relay, then hoping for the best. The new method also is simpler than the elaborate and clumsy approach, sometimes used for circulating primary current of proper magnitude to operate the relays."
+      },
+      {
+        "id": "S4",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "16-8. Instrument requirements for checking",
+        "pages": "180",
+        "text": "Useful accessory . A small neon lamp, taped to the end of a hot stick, is a useful accessory to probe for defective insulators and bushings. Use a NE 30 or 32 lamp with the base and resistor removed. The short wires coming out of the glass bulb should be extended in a manner similar to a television set’s dipole antenna rod. Each wire should be about 0.75 inch (19 millimeters) in length. The lamp will glow within 3 to 4 feet (0.9 to 1.2 meters) of a defective insulator or bushing, depending on the severity of the interference signal. A good insulator will show no indication at from 6 to 8 inche s (153 to 240 millimeters). These distances will vary with line voltage as well as with the individual lamp used. Loose or corroded insulators and conductor or tap connections are the major abnormal conditions occurring in power systems that cause disturbances on communication circuits. These insulator or connection conditions cause high-voltage series type power arcs on primary feeders."
+      },
+      {
+        "id": "S5",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "4-65. Live-line operations.",
+        "pages": "66",
+        "text": "(1) Facility procedures. Each facility should develop procedures based on their level of voltages, contaminants, and available equipment. Using advice from the local utility concerning their energized insulator washing practices is recommended. (2) Energized cleaning methods. Energized cleaning methods include the use of high pressure, medium-pressure,and low-pressure water; compressed air with abrasive dry cleaning compounds; and wiping with burlap cleaning hammocks using hot sticks. All of these procedures are covered in ANSI/IEEE 957. (3) Technical considerations of pressurized water cleaning. Certain items influence the effectiveness of pressurized water cleaning performance and the leakage current that can pass to the operator’s body from the water stream. These items are the nozzle conductor distance, the water’s resistivity, the water pressure, and the nozzle-orifice diameter. Wind can interfere with the efficiency of the water spray. The washing interval must be such as to avoid flashover accidents during hot-line washing, which can occur when the acceptable limit of contamination has been exceeded. Some points, covered in more detail in ANSI/IEEE 957, are as follows: (a) Water resistiuity ."
+      }
+    ]
+  }
+]

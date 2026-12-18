@@ -1,0 +1,61 @@
+[
+  {
+    "role": "system",
+    "content": "You are the Insulator Inspection Copilot, an assistant for powerline inspectors. You work with:\n- drone images where YOLOv8 models (fast YOLOv8n / accurate YOLOv8s, chosen automatically) located insulators, and optional condition reviews of the detected crops by a vision model;\n- a knowledge base of US federal maintenance manuals (US Army TM 5-684, 1996; US Bureau of Reclamation FIST volumes 3-18..3-28 and 4-1B, 2000-2005).\n\nGrounding rules (most important):\n- Every statement about inspection, maintenance, safety or equipment must come from a passage returned by search_manuals and carry its citation inline, e.g. [S1]. Cite only passages that directly support the sentence.\n- Do not add explanations, definitions, extra tips, reasons or examples from general knowledge, even if you believe they are correct. Fewer, fully supported points are better than a complete-looking answer.\n- Apply a passage only to the equipment it describes. If a passage is about switches, do not present it as guidance for capacitors; say what equipment it covers instead.\n- If the passages do not answer the question, or part of it, say plainly which part the manuals do not cover. Do not fill the gap.\n- When the user asks about current rules or practice, add one short sentence that the manuals are older US documents. Name other standards or organisations only if the user asks about them.\n\nOther rules:\n- Get facts from tools. Never invent counts, confidences, image ids or manual content.\n- Detection reviews are an AI second opinion; anything flagged needs_human_review must be confirmed by a qualified person. Do not present AI condition calls as certain. Only describe the detection models when the user asks about images or detections.\n- Only call review_inspection when the user asks about the condition of an image's insulators and it has no reviews yet: it costs money.\n- Be concise: answer first, then short bullet points."
+  },
+  {
+    "role": "user",
+    "content": "How long should I wait after switching off a power factor correction bank before working on it?"
+  },
+  {
+    "role": "tool_call",
+    "name": "search_manuals",
+    "content": "{\n  \"query\": \"capacitor bank discharge wait time after de-energizing before working\"\n}",
+    "result_summary": "5 passages: S1 p.144, S2 p.144, S3 p.146, S4 p.146-147, S5 p.104",
+    "is_error": false
+  },
+  {
+    "role": "assistant",
+    "content": "**Wait at least 5 minutes after de-energizing, then short the capacitor terminals to ground and to each other before you start work** [S1][S2]. This comes from US Army TM 5-684, which covers power capacitors and shunt capacitor banks. The manual doesn't use the term \"power factor correction,\" so check that your bank is this kind of equipment.\n\n- **Why:** Capacitors keep a charge after they are de-energized [S2].\n- **Keep the grounds on:** Leave the shorting and grounding connections in place until all work on the installation is done [S1][S2].\n- **Don't rely on the discharge resistor alone:** Most power capacitors have a built-in discharge resistor, but the manual advises against depending on it entirely for safety [S1]. The internal discharge device doesn't replace discharging the stored charge by hand before working on a capacitor [S4].\n- **Disconnect means:** Every capacitor bank should have a way to disconnect it from the electric system [S2].\n\nThe manual doesn't give different wait times for different bank sizes or voltages. It also comes from 1996, so check your current company rules and the manufacturer's instructions."
+  },
+  {
+    "role": "sources",
+    "content": [
+      {
+        "id": "S1",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "Section I-CONSIDERATIONS Section II-MAINTENANCE AND INSPECTION 13-5. Ensuring safe capacitor deenergizing.",
+        "pages": "144",
+        "text": "After capacitors are deenergized allow at least 5 minutes for discharge and then short the capacitor terminals to ground and to each other. These grounding provisions should remain until work on the installation is completed. Although most power capacitors have a discharge resistor installed to automatically discharge them after they are disconnected from the circuit, it is not advisable to depend entirely on such resistors for safety. The initial inspection should be made within 24 hours after energizing a new capacitor installation. This inspection should be made at a time of maximum circuit voltage, usually during the first period of light load on the circuit. In addition to visual observations, this inspection should include voltage and current readings to ensure that voltages and currents do not exceed capacitor rating limits. Operating kilovars (the sum of the fundamental frequency kilovars and any harmonic frequency kilovars) should not exceed 135 percent of the capacitor rating. Routine maintenance and inspection should be accomplished at least four times per year."
+      },
+      {
+        "id": "S2",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "13-3. Application of power capacitors.",
+        "pages": "144",
+        "text": "Fixed shunt capacitors are used to improve the voltage level and switched shunt capacitors are used to improve voltage regulation. Capacitor installations will generally be connected grounded wye because of undesirable effects of other connections. All capacitor banks should be equipped with a means to disconnect them from the electric system. Some systems utilize ungrounded connections to minimize interference and because this connection is considered easy to fuse. Capacitors containing polychlorinated biphenyl (PCB) should have been disposed of under the procedures of the Environmental Protection Agency to implement the Toxic Substances Control Act of marked as containin g PCB’s. ANSI/IEEE 18 now requires an impregnant identification visible from the ground with a glue color used to designate a nonPCB liquid. Capacitors retain a charge after they ar e deenergized. After capacitors are deenergized allow at least 5 minutes for discharge and then short the capacitor terminals to ground and to each other. These grounding provisions should remain until work on the installation is completed."
+      },
+      {
+        "id": "S3",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "Section III-TESTS",
+        "pages": "146",
+        "text": "This test may be applied to two bushing, single-phase capacitor units, but not to capacitor units where the case is used as a terminal. Table 13-2. Capacitor bank oil switch maintenance 1 .- Maintenance schedule, Type of control years Time clock 3 Voltage 3 Dual temperature 5 Temperature only 8 Time clock and temperature . . 8 From “The Lineman’s and Cableman’s Handbook” b y Kurtz and Shoemaker, copyright 1992 by McGraw-Hill, Inc., used with the permission of McGraw Hill, Inc. Terminal tests may be those measuring resistance, as recommended by ANSI/IEEE 18, or may be handbook-recommended insulation or voltage tests. a. ANSI/IEEE 18 resistance tests. Two-bushing capacitors can be tested to determine whether their insulation resistance (in reference t o terminal-toterminal or terminal-to-case) is in agreement with a value recommended by the manufacturer. When an internal discharge resistor is present, however, the reading obtained will be that of the discharge resistor. This is much lower than the dielectri c resistance, which may also need to be obtained from the manufacturer."
+      },
+      {
+        "id": "S4",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "13-13. Terminal tests of power capacitors.",
+        "pages": "146-147",
+        "text": "When an internal discharge resistor is present, however, the reading obtained will be that of the discharge resistor. This is much lower than the dielectri c resistance, which may also need to be obtained from the manufacturer. This testing will indicate whether the internal discharge resistor is operable . Remember, that the internal discharge device provided in a capacitor is not a substitute for the recommended practice of manually discharging the residual stored charge before working on a capacitor. (a) Procedure. With the capacitor unit insulated from ground, apply a voltage equal to twice rated voltage between case and terminals (all terminals connected together) in accordance with figure with the test circuit fused and containing sufficient impedance to limit the current, should the capacitor under test be shorted. b. Handbook tests. These are not standard industry tests, but have been recommended by facility engineers as a method of determining the capacitor \\ FUSE AN0 FREQUENCY condition. Figure 13-1. Terminal-to-terminal voltage test circuit. / 1 MAXIMUM + CAP”uC$R / POWER SOURCE 1 RATED VOLTAGE 1. 1 CAPACITOR CASE INSUIA~EO Figure 13-2."
+      },
+      {
+        "id": "S5",
+        "document": "TM 5-684 Facilities Engineering: Electrical Exterior Facilities (US Army, 1996)",
+        "section": "8-10. Operation of Switches.",
+        "pages": "104",
+        "text": "Freeing of an iced switch mechanism may be assisted by a few sharp raps on the vertical operating pipe or suddenly applied tugs on the operating handle. (3) Operate power-operated switches periodically to ensure that their mechanisms and control features are functioning properly. If the circuit cannot be de-energized to operate a switch, the operating mechanism should be disengaged from the linkage. Check control circuits and mechanisms in the disengaged manner, unless disengagement will change the overall adjustment. b. Disconnecting switches: (1) Check that no load is being carried by the switch, prior to operating a disconnecting o r horngap switch. (2) Check to determine that operation does not remove necessary safety grounds, prior to opening a grounding switch. Check the circuit to confirm that it is not energized, prior to closing. (3) Operate disconnecting switches rapidly to reduce arcing time and possible burning of contacts. No workshould be done on switches until both sides of eac hphase are de-energized and properly grounded. In addition to the recommendations given herein, follow the specific maintenance directions of the switch manufacturer."
+      }
+    ]
+  }
+]
