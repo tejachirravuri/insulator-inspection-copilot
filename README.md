@@ -208,9 +208,12 @@ managed identity (AcrPull, no registry password), PostgreSQL Flexible Server wit
 Container Apps scaling to zero. Secrets are Container Apps secrets. A public URL is protected by
 an access code and a daily Claude budget ($1/day) enforced from a usage table.
 `infra/deploy.sh` creates the resources, `infra/release.sh` builds, pushes and switches the app.
-The live demo runs in the EU (app: Sweden Central, database: France Central):
-<https://inspcopilot-app.jollyisland-3702547f.swedencentral.azurecontainerapps.io>, access code on
-request. What went wrong during deployment and how it was solved is in the
+The app ran on Azure in the EU from 17 November to 19 December 2026 (app: Sweden Central,
+database: France Central) and was verified live: health and readiness checks, the access code,
+and agent answers with citations (e.g. 13 s and $0.048 for a cited manual answer). It was then
+torn down to save credit: the setup cost about $24 a month (estimated from Azure list prices,
+mostly the PostgreSQL server, which bills even when idle). `infra/deploy.sh` and `infra/release.sh` recreate
+it. What went wrong during deployment and how it was solved is in the
 [walkthrough](docs/WALKTHROUGH.md#5-deployment-on-azure).
 
 ## Knowledge base
