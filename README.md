@@ -249,6 +249,13 @@ US ([data/sources.toml](data/sources.toml)). The PDFs are downloaded, not stored
   paragraph off.
 * Latency and cost figures are single runs, not benchmarks.
 
+## Related work
+
+[adaptive-switching](https://github.com/tejachirravuri/adaptive-switching) studies when the
+fast detector should hand a frame to the accurate one, on the same thesis cascade (Anti-UAV
+and insulator videos): a pre-registered offline study of calibrated thresholds and online
+risk and energy-budget controllers, with projected Jetson energy.
+
 ## Project layout
 
 ```
